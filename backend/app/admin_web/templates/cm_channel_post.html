@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Post {{ d.post.id }}{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+<p><a href="/admin/cm/channel/history">&larr; Post history</a></p>
+<h1>{{ 'Word' if d.post.content_type == 'word' else 'Idiom' }} of the Day: {{ d.label }}</h1>
+<p><span class="rag {{ 'green' if d.post.status == 'completed' else ('amber' if d.post.status in ('running', 'stopped') else 'red') }}"></span><b>{{ d.post.status }}</b>
+for {{ d.post.post_date | cm_d }}, started {{ d.post.started_at | cm_dt }}{% if d.post.completed_at %}, finished {{ d.post.completed_at | cm_dt }}{% endif %} ({{ d.post.mode }}, {{ d.post.requested_by }}).
+{% if d.item %}<a href="/admin/cm/channel/item/{{ d.post.content_type }}/{{ d.item.id }}">Open the item</a>{% endif %}</p>
+{% if d.post.last_error %}<div class="flash error pre">{{ d.post.last_error }}</div>{% endif %}
+{% if can_publish %}<div class="row">
+{% if d.post.status == 'running' %}<form method="post" action="/admin/cm/channel/post/{{ d.post.id }}/stop" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Stop the remaining parts</button></form>{% endif %}
+{% if d.post.status == 'failed' %}<form method="post" action="/admin/cm/channel/post/{{ d.post.id }}/retry" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn">Retry the unsent parts</button></form>{% endif %}</div>{% endif %}
+<section class="card"><h2>Parts</h2>
+<div class="scroll"><table><tr><th>Part</th><th>Type</th><th>Wait</th><th>Status</th><th>Message</th><th>Sent</th><th>Error</th></tr>
+{% for p in d.parts %}<tr><td>{{ p.part_no }}{% if p.piece_no > 1 %}.{{ p.piece_no }}{% endif %}</td><td>{{ p.kind }}</td><td>{{ p.delay_seconds | minsec if p.delay_seconds else '-' }}</td><td>{{ p.status }}</td>
+<td>{% if p.message_id and d.username %}<a href="https://t.me/{{ d.username }}/{{ p.message_id }}" target="_blank" rel="noopener">{{ p.message_id }}</a>{% else %}{{ p.message_id or '-' }}{% endif %}</td><td>{{ p.sent_at | cm_dt }}</td><td class="wrap"><small>{{ p.error }}</small>
+{% if p.status == 'unconfirmed' and can_publish %}<form method="post" action="/admin/cm/channel/post/{{ d.post.id }}/piece/{{ p.id }}/arrived" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">It arrived</button></form>
+<form method="post" action="/admin/cm/channel/post/{{ d.post.id }}/piece/{{ p.id }}/resend" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small">Send it again</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+<p class="muted">Every message has its own key and is sent once. If the bot loses track of one (a restart while it was sending), it is not sent again; the rest of the post carries on and the message shows as unconfirmed here. Look at the channel, then choose.</p></section>
+<section class="card"><h2>Activity log</h2>
+<table><tr><th>When</th><th>Event</th><th>Detail</th></tr>{% for e in d.events %}<tr><td>{{ e.at | cm_dt }}</td><td>{{ e.event }}</td><td class="wrap"><small>{{ e.detail }}</small></td></tr>
+{% else %}<tr><td colspan="3" class="muted">No entries.</td></tr>{% endfor %}</table></section>
+{% endblock %}

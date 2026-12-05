@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Channel &amp; group{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+<h1><span class="rag {{ headline }}"></span>Channel &amp; group</h1>
+<p class="muted">You are signed in as {{ role or 'no channel role' }}.</p>
+<section class="card"><h2>Summary</h2><table>
+{% for a in areas %}<tr><td><span class="rag {{ a.status }}"></span>{{ a.label }}</td><td>{% if a.reasons %}{{ a.reasons[0] }}{% if a.reasons|length > 1 %} <span class="muted">(and {{ a.reasons|length - 1 }} more on the <a href="/admin/cm/launch/health">Health page</a>)</span>{% endif %}{% else %}<span class="muted">Nothing needs attention.</span>{% endif %}</td></tr>{% endfor %}
+</table></section>
+<section class="card"><h2>Status</h2><table>
+{% for c in items %}<tr><td><span class="rag {{ c.status }}"></span>{{ c.name }}</td><td>{{ c.detail }}</td></tr>{% endfor %}
+</table></section>
+<section class="card"><h2>Chats</h2><div class="scroll"><table>
+<tr><th>Chat</th><th>Type</th><th>Username</th><th>ID</th><th>Status</th><th>Timezone</th></tr>
+{% for c in chats %}<tr><td>{{ c.title }}</td><td>{{ c.type }}</td><td>{{ '@' ~ c.username if c.username else '-' }}</td><td>{{ c.chat_id }}</td><td>{{ c.status }}</td>
+<td>{% if can_schedule %}<form method="post" action="/admin/cm/chats/timezone" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ c.chat_id }}">
+<input name="timezone_name" value="{{ c.timezone or '' }}" placeholder="Africa/Lagos" aria-label="Timezone for {{ c.title }}"><button class="btn small">Save</button></form>{% else %}{{ c.timezone or 'not set' }}{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">No chats registered.</td></tr>{% endfor %}
+</table></div>
+<p class="muted">A chat with no timezone runs no schedule. Set it here before anything is posted.</p></section>
+<section class="card"><h2>Open alerts</h2>
+{% for a in open_alerts %}<p><b>{{ a.severity }}</b> {{ a.type }} {% if a.occurrences > 1 %}(x{{ a.occurrences }}){% endif %}: {{ a.message }}</p>{% else %}<p class="muted">Nothing open.</p>{% endfor %}
+<p><a href="/admin/cm/alerts">All alerts</a></p></section>
+{% if dead %}<section class="card"><h2>Dead jobs</h2>
+{% for j in dead %}<p>{{ j.idempotency_key }}: {{ j.last_error }}</p>{% endfor %}</section>{% endif %}
+{% endblock %}

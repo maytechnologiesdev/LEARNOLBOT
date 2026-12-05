@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Codes{% endblock %}
+{% block content %}
+<h1>Activation codes</h1>
+<p class="muted">Codes are stored only as one-way hashes, so they cannot be displayed. To replace a lost code, use <b>Reissue code</b> on the payment.</p>
+<div class="scroll"><table>
+<tr><th>Request</th><th>Learner</th><th>Status</th><th>Issued by</th><th>Issued</th><th>Expires</th><th></th></tr>
+{% for c, ref in rows %}
+<tr><td>{{ ref }}</td><td>{{ c.telegram_id }}</td>
+<td>{% if c.status == 'issued' and c.expires_at < now %}expired{% else %}{{ c.status }}{% endif %}</td>
+<td>{{ c.issued_by }}</td><td>{{ c.issued_at | lagos }}</td><td>{{ c.expires_at | lagos }}</td>
+<td>{% if c.status == 'issued' and auth.actor.can('codes.issue') %}
+<form method="post" action="/admin/codes/{{ c.id }}/revoke" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}">
+<input name="reason" placeholder="Reason" required minlength="3" maxlength="300"><button class="btn ghost" data-confirm="Revoke this code?">Revoke</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">No codes yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

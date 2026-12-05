@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Channel audit{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+<h1>Channel and group audit log</h1>
+<form method="get" class="row"><input name="actor" value="{{ actor }}" placeholder="Who" aria-label="Who"><input name="action" value="{{ action }}" placeholder="Action, e.g. cm.setting" aria-label="Action">
+<input name="chat" value="{{ chat }}" placeholder="Chat ID" aria-label="Chat ID"><input name="days" value="{{ days }}" size="3" aria-label="Days back"><input type="date" name="date_from" value="{{ date_from }}" aria-label="From date"><input type="date" name="date_to" value="{{ date_to }}" aria-label="To date"><button class="btn small">Filter</button> <a class="btn small ghost" href="/admin/cm/audit/export?actor={{ actor|urlencode }}&amp;action={{ action|urlencode }}&amp;chat={{ chat|urlencode }}&amp;days={{ days }}&amp;date_from={{ date_from|urlencode }}&amp;date_to={{ date_to|urlencode }}">Export CSV</a></form>
+<div class="scroll"><table>
+<tr><th>When (Lagos)</th><th>Who</th><th>Action</th><th>Target</th><th>Before</th><th>After</th></tr>
+{% for r in rows %}<tr><td>{{ r.occurred_at | lagos }}</td><td>{{ r.actor }}</td><td>{{ r.action }}</td><td>{{ r.target }}</td><td><small>{{ r.before if r.before else '' }}</small></td><td><small>{{ r.after if r.after else '' }}</small></td></tr>
+{% else %}<tr><td colspan="6" class="muted">Nothing matches.</td></tr>{% endfor %}
+</table></div>
+<p class="muted">Entries cannot be edited or deleted. A range of dates (UTC, both days included) replaces the days-back number. Every change an admin makes and every post, lock, unlock, message, report and deletion the bot makes is listed.</p>
+{% endblock %}

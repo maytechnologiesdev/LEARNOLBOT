@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Locked learners{% endblock %}
+{% block content %}
+<h1>Locked by code limit</h1>
+<p class="muted">These learners entered too many wrong activation codes. Check that they hold a valid code (see Payments), then reset.</p>
+<div id="locked" data-fragment="locked">{% include "_locked.html" %}</div>
+<section class="card"><h2>History</h2><div class="scroll"><table>
+<tr><th>Learner</th><th>Wrong codes</th><th>Locked</th><th>Outcome</th><th>By</th></tr>
+{% for l in history %}<tr><td>{{ l.telegram_id }}</td><td>{{ l.failed_count }}</td><td>{{ l.locked_at | lagos }}</td>
+<td>{{ 'reset ' ~ (l.reset_at | lagos) if l.status == 'reset' else 'ended' }}</td><td>{{ l.reset_by or '-' }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">None yet.</td></tr>{% endfor %}
+</table></div></section>
+{% endblock %}

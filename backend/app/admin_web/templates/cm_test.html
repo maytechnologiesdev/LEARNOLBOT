@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Test {{ d.t.id }}{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+{% set t = d.t %}
+<h1>{{ d.label }}: {{ t.local_date }}</h1>
+<p class="muted"><a href="/admin/cm/tests/">All tests</a> &middot; {{ d.chat.title or d.chat.chat_id }}</p>
+<table>
+<tr><td>Status</td><td><span class="rag {{ 'green' if t.status in ('ready', 'open', 'released') else ('amber' if t.status in ('planned', 'draft', 'closed') else ('red' if t.status == 'missed' else '')) }}"></span>{{ t.status }}{% if t.flag_reason %} <small class="muted">({{ t.flag_reason }})</small>{% endif %}</td></tr>
+<tr><td>Opens</td><td>{{ t.scheduled_for|cm_when }}; learners can start until {{ t.window_closes_at|cm_when }}{% if t.closed_at %}; closed {{ t.closed_at|cm_when }}{% endif %}{% if t.released_at %}; results released {{ t.released_at|cm_when }}{% endif %}</td></tr>
+<tr><td>Timer and pass mark</td><td>{{ t.duration_minutes }} minutes for each attempt, from the learner's start; pass mark {{ t.pass_mark }}%. {% if t.allow_retake %}A second attempt is allowed for everyone.{% elif t.retake_learners %}A second attempt is allowed for {{ t.retake_learners|length }} learner(s).{% else %}One attempt each.{% endif %}</td></tr>
+<tr><td>Questions</td><td>{{ d.questions|length }} (settings asked for {{ t.question_count }}){% if t.plan.cycle_from %}; from lessons taught {{ t.plan.cycle_from }} to {{ t.plan.cycle_to }}{% endif %}{% if t.plan.edited_by %}; written by an admin{% endif %}{% if t.plan.shortfall %} <span class="rag amber"></span><b>{{ t.plan.shortfall }} short</b>{% endif %}</td></tr>
+<tr><td>Preflight</td><td>{% if d.preflight %}{{ d.preflight.status }} (checked {{ d.preflight.checked_at|cm_when }}){% for c in d.preflight.checks %}{% if c.status in ('fail', 'warn') %}<br><small class="muted">{{ c.label }}: {{ c.detail }}</small>{% endif %}{% endfor %}{% else %}not run yet (24 hours before){% endif %}</td></tr>
+</table>
+
+<div class="row">
+{% if can_run and t.status in ('planned', 'draft', 'ready') %}<form method="post" action="/admin/cm/tests/{{ t.id }}/start" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small">Start now</button></form>{% endif %}
+{% if can_run and t.status in ('open', 'closed') %}<form method="post" action="/admin/cm/tests/{{ t.id }}/stop" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Stop (hand in everyone)</button></form>
+<form method="post" action="/admin/cm/tests/{{ t.id }}/extend" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input name="hours" placeholder="Hours to add" aria-label="Hours to add"><button class="btn small ghost">Extend</button></form>{% endif %}
+{% if can_run and t.status == 'closed' %}<form method="post" action="/admin/cm/tests/{{ t.id }}/release" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small">Release results</button></form>{% endif %}
+{% if can_run and t.status not in ('released', 'cancelled', 'missed') %}<form method="post" action="/admin/cm/tests/{{ t.id }}/cancel" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Cancel the test</button></form>{% endif %}
+</div>
+{% if t.status == 'closed' and d.in_progress %}<p class="muted">{{ d.in_progress }} learner(s) are still answering; results can be released when their timers end.</p>{% endif %}
+
+{% if can_manage and t.status in ('planned', 'draft', 'ready') %}
+<section class="card"><h2>Time and timer</h2>
+<form method="post" action="/admin/cm/tests/{{ t.id }}/reschedule" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input name="day" placeholder="YYYY-MM-DD" aria-label="New date"><input name="clock" placeholder="HH:MM" aria-label="New time"><button class="btn small ghost">Reschedule</button></form>
+<form method="post" action="/admin/cm/tests/{{ t.id }}/params" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input name="duration" value="{{ t.duration_minutes }}" aria-label="Timer in minutes"><input name="pass_mark" value="{{ t.pass_mark }}" aria-label="Pass mark"><button class="btn small ghost">Save timer and pass mark</button></form></section>{% endif %}
+
+{% if can_run and t.status == 'open' %}
+<section class="card"><h2>Retakes</h2><p class="muted">No retake unless you allow one. The better attempt counts.</p>
+<form method="post" action="/admin/cm/tests/{{ t.id }}/retake" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input name="learner_id" placeholder="Learner ID" aria-label="Learner ID"><button class="btn small ghost">Allow for this learner</button></form>
+<form method="post" action="/admin/cm/tests/{{ t.id }}/retake" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="everyone" value="1"><button class="btn small ghost">Allow for everyone</button></form></section>{% endif %}
+
+{% if t.results %}<section class="card"><h2>Results</h2>
+<p>{{ t.results.participants }} took it; {{ t.results.completed }} answered everything. Average {{ t.results.average if t.results.average is not none else '-' }}%; passed {{ t.results.passed }} of {{ t.results.participants }}.{% if t.results.small_sample %} <small class="muted">Fewer learners than the mastery rule needs took it, so these are a rough guide.</small>{% endif %}</p>
+<table><tr><th>Idea</th><th>Result</th></tr>{% for c in t.results.concepts %}<tr><td>{{ c.concept }}</td><td>{{ c.correct }} of {{ c.answers }} ({{ c.learners }} learners)</td></tr>{% endfor %}</table>
+<p><b>Passed to the topic selector:</b> {{ t.weak_concepts|join(', ') or 'nothing: no idea fell below the threshold with enough learners' }}.</p></section>{% endif %}
+
+<section class="card"><h2>Questions</h2>
+<div class="scroll"><table><tr><th>#</th><th>Section</th><th>Idea</th><th>Type</th><th>Question</th><th>Correct answer</th><th>Marking rule</th></tr>
+{% for q in d.questions %}<tr><td>{{ q.position + 1 }}</td><td>{{ q.section }}</td><td>{{ q.concept }}</td><td>{{ d.type_labels.get(q.type, q.type) }}</td><td>{{ q.text }}{% if q.options %}<br><small class="muted">{{ q.options|join(' / ') }}</small>{% endif %}</td><td>{{ q.correct_answer }}</td><td>{{ q.marking_rule }}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">No questions yet.</td></tr>{% endfor %}</table></div>
+{% if can_manage and t.status in ('planned', 'draft', 'ready') %}{% if d.touched %}<p class="muted">Someone has opened this test, so its questions can no longer change.</p>{% else %}
+<form method="post" action="/admin/cm/tests/{{ t.id }}/regenerate" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Choose the questions again</button></form>
+<h3>Write the questions by hand</h3>
+<form method="post" action="/admin/cm/tests/{{ t.id }}/edit"><input type="hidden" name="csrf" value="{{ csrf }}">
+<p class="muted">A JSON list. Each question has a section, a concept, a type, the text, a correct answer and an explanation. With options the learner taps one; without, the learner types and a marking rule (exact, accepted or keywords) says how it is marked. A mock test needs at least 10 questions and an examination at least 40.</p>
+<textarea name="questions" rows="16" aria-label="Questions (JSON)">{{ d.json }}</textarea><button class="btn small">Save these questions</button></form>{% endif %}{% endif %}</section>
+
+<section class="card"><h2>Who took it</h2><p class="muted">Visible to admins only. The group never sees a name next to a mistake.</p>
+<div class="scroll"><table><tr><th>Learner</th><th>Attempt</th><th>Status</th><th>Answered</th><th>Score</th><th>Taken</th><th>Score shown</th><th>Report</th></tr>
+{% for a in d.attempts %}<tr><td>{{ a.username_snapshot or a.learner_id }}</td><td>{{ a.attempt_no }}</td><td>{{ a.status }}</td><td>{{ a.answered_count }}{% if a.skipped_count %} ({{ a.skipped_count }} not answered){% endif %}</td><td>{{ a.score|cm_score }}{% if a.passed %} passed{% endif %}</td>
+<td>{{ ((a.seconds_taken or 0) // 60) }} min</td><td>{{ a.notice_status or '-' }}</td><td>{{ a.result_status or '-' }}</td></tr>
+{% else %}<tr><td colspan="8" class="muted">Nobody has started yet.</td></tr>{% endfor %}</table></div>
+<p class="muted">{{ d.requests|length }} tapped the button; {% set bad = d.requests|rejectattr('delivered_at')|list %}{% if bad %}<span class="rag red"></span>{{ bad|length }} never received the first question.{% else %}all received it.{% endif %}</p></section>
+
+<section class="card"><h2>Messages to the group</h2>
+<table><tr><th>Key</th><th>Status</th><th>Text</th></tr>{% for m in d.messages %}<tr><td>{{ m.msg_key }}</td><td>{{ m.status }}</td><td>{{ m.text[:140] }}</td></tr>{% else %}<tr><td colspan="3" class="muted">Nothing posted yet.</td></tr>{% endfor %}</table></section>
+{% endblock %}

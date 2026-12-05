@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Subscriptions{% endblock %}
+{% block content %}
+<h1>Active Pro learners</h1>
+<form method="get" class="row"><label>Search by Telegram ID or username <input name="q" value="{{ q }}"></label><button class="btn ghost">Search</button></form>
+<div class="scroll"><table>
+<tr><th>Learner</th><th>Telegram ID</th><th>Started</th><th>Expires (Lagos)</th><th>Source</th></tr>
+{% for sub, tg, name in rows %}<tr><td>{{ ('@' ~ name) if name else '-' }}</td><td>{{ tg }}</td><td>{{ sub.starts_at | lagos_date }}</td><td>{{ sub.expires_at | lagos }}</td><td>{{ sub.source }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No active subscriptions.</td></tr>{% endfor %}
+</table></div>
+{% if auth.actor.is_super %}
+<section class="card"><h2>Grant or extend Pro</h2>
+<form method="post" action="/admin/subscriptions/grant" class="row">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Telegram ID <input name="telegram_id" required inputmode="numeric" pattern="[0-9]+"></label>
+  <label>Months <input name="n_months" required value="3" inputmode="numeric" pattern="[0-9]+" size="3"></label>
+  <label class="wide">Reason (kept in the audit log) <input name="reason" required minlength="5" maxlength="300"></label>
+  <button class="btn" data-confirm="Grant Pro to this learner?">Grant</button>
+</form></section>
+{% endif %}
+{% endblock %}

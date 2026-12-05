@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Channel posts{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+<h1>Channel posts</h1>
+<p class="muted">{{ chat.title }}{% if chat.username %} (@{{ chat.username }}){% endif %}. Timezone: {{ chat.timezone or 'NOT SET: no post can be scheduled until it is set on the Overview page' }}. One Word of the Day, one Idiom of the Day and one Sound of the Day a day (the sound also has an interactive lesson in the group, on the Sounds page), each in staged parts {{ gap | minsec }} apart. The same word or idiom is not repeated for {{ repetition_days }} days.</p>
+
+<section class="card"><h2>Controls</h2>
+<div class="scroll"><table>
+<tr><th>Activity</th><th>Posting time ({{ chat.timezone or 'chat timezone' }})</th><th>State</th><th>Run the checks</th></tr>
+{% for k, a in activities.items() %}<tr>
+<td>{{ a.label }}<br><small class="muted">{{ a.parts }} parts</small></td>
+<td>{% if can_schedule %}<form method="post" action="/admin/cm/channel/time" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kind" value="{{ k }}">
+<input name="clock" value="{{ times[k] or '' }}" size="6" placeholder="06:00" aria-label="Posting time for {{ a.label }}"><button class="btn small">Save</button><button class="btn small ghost" name="clear" value="1">Use default</button></form>
+{% if not times[k] %}<small class="muted">Switched off.</small>{% endif %}{% else %}{{ times[k] or 'off' }}{% endif %}</td>
+<td>{% if paused['all'] or paused[k] %}<span class="rag red"></span>Paused{% elif not times[k] %}<span class="rag amber"></span>Off{% else %}<span class="rag green"></span>Running{% endif %}
+{% if can_pause %}<form method="post" action="/admin/cm/channel/pause" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="scope" value="{{ k }}">
+{% if paused[k] %}<input type="hidden" name="paused" value="0"><button class="btn small">Resume</button>{% else %}<input type="hidden" name="paused" value="1"><button class="btn small ghost">Pause</button>{% endif %}</form>{% endif %}</td>
+<td>{% if can_schedule %}<form method="post" action="/admin/cm/channel/check-now" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kind" value="{{ k }}"><button class="btn small ghost">Check now</button></form>{% endif %}</td></tr>
+{% endfor %}
+<tr><td>Whole channel</td><td class="muted">Stops every activity</td><td>{% if paused['all'] %}<span class="rag red"></span>Paused{% else %}<span class="rag green"></span>Not paused{% endif %}
+{% if can_pause %}<form method="post" action="/admin/cm/channel/pause" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="scope" value="all">
+{% if paused['all'] %}<input type="hidden" name="paused" value="0"><button class="btn small">Resume all</button>{% else %}<input type="hidden" name="paused" value="1"><button class="btn small ghost">Pause all</button>{% endif %}</form>{% endif %}</td><td></td></tr>
+</table></div>
+<p class="muted">Pausing stops new posts from starting. A post already under way finishes its parts; use Stop on its page to cancel those.</p></section>
+
+<section class="card"><h2>Upcoming posts</h2>
+<div class="scroll"><table><tr><th>Date</th><th>Time</th><th>Activity</th><th>Item</th><th>Status</th><th>Why</th><th>Based on</th></tr>
+{% for r in schedule %}<tr><td>{{ r.date | cm_d }}{% if r.within_24h %} <b class="pill">24h</b>{% endif %}</td><td>{{ r.time }}</td><td>{{ r.label }}</td><td>{{ r.item or '-' }}</td>
+<td><span class="rag {{ 'green' if r.status in ('ready', 'post completed') else ('amber' if r.status in ('at_risk', 'post running') else 'red') }}"></span>{{ r.status | replace('_', ' ') }}</td>
+<td class="wrap">{% for why in r.reasons %}{{ why }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td><td><small class="muted">{{ r.source }}</small></td></tr>
+{% else %}<tr><td colspan="7" class="muted">Nothing scheduled. Set the channel's timezone and a posting time.</td></tr>{% endfor %}</table></div></section>
+
+<div class="grid">
+{% for k, a in activities.items() %}<a class="stat" href="/admin/cm/channel/?kind={{ k }}"><b>{{ run.get('runway_' ~ k, 0) }}</b> day(s)<br>{{ a.label }} content ready<br><small class="muted">{{ run.get(k ~ '_flagged', 0) }} flagged, {{ counts[k]['draft'] }} draft</small></a>{% endfor %}
+<a class="stat" href="/admin/cm/channel/?kind={{ kind }}&amp;status=flagged"><b>{{ counts[kind]['flagged'] }}</b><br>Flagged queue<br><small class="muted">waiting for an admin</small></a>
+</div>
+
+<section class="card"><h2>{{ activities[kind].label }} bank</h2>
+<p><a href="/admin/cm/channel/?kind=word" class="{{ 'on' if kind == 'word' }}">Words ({{ counts['word'].values() | sum }})</a> | <a href="/admin/cm/channel/?kind=idiom" class="{{ 'on' if kind == 'idiom' }}">Idioms ({{ counts['idiom'].values() | sum }})</a> | <a href="/admin/cm/channel/?kind=sound" class="{{ 'on' if kind == 'sound' }}">Sounds ({{ counts['sound'].values() | sum }})</a></p>
+<p>Show: <a href="/admin/cm/channel/?kind={{ kind }}">all</a>{% for st in statuses %} | <a href="/admin/cm/channel/?kind={{ kind }}&amp;status={{ st }}">{{ st }} ({{ counts[kind][st] }})</a>{% endfor %}</p>
+<form method="get" class="row"><input type="hidden" name="kind" value="{{ kind }}"><input type="hidden" name="status" value="{{ status }}"><input name="q" value="{{ q }}" placeholder="Search" aria-label="Search"><button class="btn small">Search</button></form>
+<div class="scroll"><table><tr><th>{{ 'Word' if kind == 'word' else ('Sound' if kind == 'sound' else 'Idiom') }}</th><th>Status</th><th>Scheduled</th><th>Posted</th><th>Why flagged</th><th></th></tr>
+{% for it in items %}<tr><td>{{ it.word if kind == 'word' else (it.name ~ ' ' ~ it.ipa if kind == 'sound' else it.idiom) }}</td><td>{{ it.status }}{% if it.origin == 'generated' %} <small class="muted">(AI draft)</small>{% endif %}</td><td>{{ it.scheduled_for | cm_d }}</td><td>{{ it.published_at | cm_d }}</td>
+<td class="pre wrap"><small>{{ (it.flag_reason or '')[:240] }}</small></td><td><a class="btn small ghost" href="/admin/cm/channel/item/{{ kind }}/{{ it.id }}">Open</a></td></tr>
+{% else %}<tr><td colspan="6" class="muted">Nothing here.</td></tr>{% endfor %}</table></div></section>
+
+{% if can_edit %}<section class="card"><h2>Add content</h2>
+<form method="post" action="/admin/cm/channel/generate" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kind" value="{{ kind }}">
+<input name="subject" placeholder="{{ 'A word (or leave empty to let the AI choose)' if kind == 'word' else ('A sound, like /θ/ (or leave empty)' if kind == 'sound' else 'An idiom (or leave empty)') }}" aria-label="Subject"><input name="hint" placeholder="Guidance, optional" aria-label="Guidance"><button class="btn">Generate a draft</button></form>
+<p class="muted">A generated draft is never trusted: it is checked, flagged, and waits for you to approve it.</p>
+<p><a class="btn ghost" href="/admin/cm/channel/new?kind={{ kind }}">Add by hand</a></p></section>{% endif %}
+
+<section class="card"><h2>Repetition check</h2>
+<form method="get" class="row"><select name="rep_kind" aria-label="Type"><option value="word" {{ 'selected' if rep_kind == 'word' }}>Word</option><option value="idiom" {{ 'selected' if rep_kind == 'idiom' }}>Idiom</option><option value="sound" {{ 'selected' if rep_kind == 'sound' }}>Sound</option></select>
+<input type="hidden" name="kind" value="{{ kind }}"><input name="rep" value="{{ rep }}" placeholder="Word or idiom" aria-label="Word or idiom"><button class="btn small">Check</button></form>
+{% if report %}<p>{% if not report.rows %}Never used and not in the bank.{% endif %}
+{% if report.blocked %}<span class="rag red"></span>Blocked today: {{ report.reason }}.{% elif report.rows %}<span class="rag green"></span>Allowed today (period: {{ report.days }} days).{% endif %}</p>
+{% if report.rows %}<table><tr><th>Item</th><th>Status</th><th>Date</th></tr>{% for r in report.rows %}<tr><td><a href="/admin/cm/channel/item/{{ rep_kind }}/{{ r.id }}">{{ r.item }}</a></td><td>{{ r.status }}</td><td>{{ r.on | cm_d }}</td></tr>{% endfor %}</table>{% endif %}{% endif %}</section>
+{% endblock %}

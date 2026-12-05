@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Activation code{% endblock %}
+{% block content %}
+<section class="card narrow center">
+  <h1>{{ 'New code issued' if reissued else 'Code issued' }}</h1>
+  <p>For {% if info.username %}@{{ info.username }} · {% endif %}Telegram ID <code>{{ info.telegram_id }}</code> · {{ info.reference }}</p>
+  <p class="code" id="code">{{ code }}</p>
+  <button type="button" class="btn" data-copy="#code">Copy code</button>
+  <p class="warn-text">This code is shown <b>once</b>. It is not saved anywhere and cannot be shown again. Send it to the learner now.</p>
+  <p>Valid until {{ expires | lagos }} (Lagos time). It works once, only for this learner.{% if reissued %} The previous code no longer works.{% endif %}</p>
+  <p><a class="btn ghost" href="/admin/payments">Back to payments</a></p>
+</section>
+{% endblock %}

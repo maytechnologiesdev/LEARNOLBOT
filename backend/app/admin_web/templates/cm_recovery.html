@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Recovery{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+<h1>Recovery</h1>
+<p class="muted">The tools for when something has gone wrong: unlock a group, restart a session, re-run a failed job and pause everything are here. Resending a post that may not have arrived is on the <a href="/admin/cm/channel/">Channel posts</a> page, beside the message it concerns. You are signed in as {{ role or 'no channel role' }}.</p>
+
+<section class="card"><h2>Pause everything</h2>
+<p>{% if paused %}<span class="rag red"></span>Everything automatic is <b>paused</b>: no post, class, test or report starts by itself.{% else %}<span class="rag green"></span>Everything automatic is running.{% endif %}</p>
+{% if can_run %}<form method="post" action="/admin/cm/launch/recovery/pause" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="on" value="{{ '0' if paused else '1' }}"><button class="btn">{{ 'Resume everything' if paused else 'Pause everything' }}</button></form>{% endif %}</section>
+
+<section class="card"><h2>Locked groups</h2>
+{% if locks %}<div class="scroll"><table><tr><th>Group</th><th>Locked since (UTC)</th><th>For</th><th>State</th>{% if can_run %}<th></th>{% endif %}</tr>
+{% for l in locks %}<tr><td>{{ l.title }}</td><td>{{ l.since|cm_when }}</td><td>{{ l.minutes }} min</td><td><span class="rag {{ l.status }}"></span>{{ l.why }}</td>
+{% if can_run %}<td><form method="post" action="/admin/cm/classroom/unlock"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ l.chat_id }}"><button class="btn small">Unlock now</button></form></td>{% endif %}</tr>{% endfor %}</table></div>
+<p class="muted">Unlocking restores the permissions that were saved before the lock. A class that is running is paused first.</p>
+{% else %}<p><span class="rag green"></span>No group is locked.</p>{% endif %}</section>
+
+<section class="card"><h2>Sessions that are running</h2>
+<p class="muted">Restart queues a session again from the place where it stopped. Use it when a session has not moved for a long time. Messages already sent are not sent again. A paused session is resumed on the <a href="/admin/cm/sessions/">Sessions</a> page.</p>
+<div class="scroll"><table><tr><th>Session</th><th>Group</th><th>Status</th><th>Where it is</th><th>Not moved for</th>{% if can_run %}<th></th>{% endif %}</tr>
+{% for v in live %}<tr><td>{{ v.s.id }} ({{ v.s.kind }})</td><td>{{ v.title }}</td><td>{{ v.s.status }}</td><td>{{ v.where }}</td><td>{{ v.idle }} min</td>
+{% if can_run %}<td><form method="post" action="/admin/cm/launch/recovery/restart"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="session_id" value="{{ v.s.id }}"><button class="btn small">Restart session</button></form></td>{% endif %}</tr>
+{% else %}<tr><td colspan="6" class="muted">No session is running.</td></tr>{% endfor %}</table></div></section>
+
+<section class="card"><h2>Jobs that failed for good</h2>
+<p class="muted">A job is dead after its retries ran out. Re-running puts it back in the queue as new. A message is never sent twice, so re-running is safe.</p>
+<div class="scroll"><table><tr><th>Job</th><th>Chat</th><th>Failed at</th><th>Why</th>{% if can_run %}<th></th>{% endif %}</tr>
+{% for r in dead %}<tr><td>{{ r.job.idempotency_key }}</td><td>{{ r.job.chat_id }}</td><td>{{ r.dead.failed_at|cm_when }}</td><td>{{ r.dead.reason[:200] }}</td>
+{% if can_run %}<td><form method="post" action="/admin/cm/launch/recovery/rerun"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="job_id" value="{{ r.job.job_id }}"><button class="btn small">Re-run</button></form></td>{% endif %}</tr>
+{% else %}<tr><td colspan="5" class="muted">No job is dead.</td></tr>{% endfor %}</table></div></section>
+{% endblock %}

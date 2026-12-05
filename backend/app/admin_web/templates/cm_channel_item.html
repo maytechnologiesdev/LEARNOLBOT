@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}{{ 'New ' ~ kind if not item else head }}{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+<p><a href="/admin/cm/channel/?kind={{ kind }}">&larr; Back to the {{ kind }} bank</a></p>
+<h1>{% if item %}{{ head }}{% else %}New {{ kind }}{% endif %}</h1>
+{% if item %}<p><span class="rag {{ 'green' if item.status in ('approved', 'scheduled', 'published') else ('red' if item.status == 'flagged' else 'amber') }}"></span><b>{{ item.status }}</b>
+{% if item.scheduled_for %} for {{ item.scheduled_for | cm_d }}{% endif %}{% if item.published_at %}, posted {{ item.published_at | cm_dt }}{% endif %}
+{% if item.origin == 'generated' %} <small class="muted">AI draft ({{ item.model_id or 'model' }})</small>{% endif %}
+{% if item.approved_by %} <small class="muted">approved by {{ item.approved_by }}</small>{% endif %}</p>
+{% if item.flag_reason %}<div class="flash error pre">{{ item.flag_reason }}</div>{% endif %}
+{% if item.validation and item.validation.manual_approval %}<p class="muted">Approved by hand against: {{ item.validation.manual_approval.checked_against }}.</p>{% endif %}
+{% endif %}
+
+{% if item %}
+<section class="card"><h2>Decisions</h2>
+{% if item.status == 'published' %}<p>This item has been posted and cannot be changed.{% if post %} <a href="/admin/cm/channel/post/{{ post.id }}">See the post</a>.{% endif %}</p>
+{% else %}
+{% if can_edit and item.status in ('draft', 'flagged') %}<form method="post" action="/admin/cm/channel/item/{{ kind }}/{{ item.id }}/approve" class="row"><input type="hidden" name="csrf" value="{{ csrf }}">
+<input name="checked_against" placeholder="What did you check it against? (required)" aria-label="Checked against" size="40"><button class="btn">Approve</button></form>
+<p class="muted">Approving says you checked the definition (or how the sound is made), IPA, forms and examples yourself. It is recorded in the audit log. Content that is incomplete cannot be approved.</p>{% endif %}
+{% if can_edit and item.status != 'skipped' %}<div class="row">
+<form method="post" action="/admin/cm/channel/item/{{ kind }}/{{ item.id }}/validate" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Check again</button></form>
+{% if item.status in ('approved', 'scheduled', 'draft') %}<form method="post" action="/admin/cm/channel/item/{{ kind }}/{{ item.id }}/flag" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input name="reason" placeholder="Why flag it?" aria-label="Reason"><button class="btn small ghost">Flag</button></form>{% endif %}
+<form method="post" action="/admin/cm/channel/item/{{ kind }}/{{ item.id }}/skip" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Skip</button></form></div>{% endif %}
+{% if can_edit and item.status == 'skipped' %}<form method="post" action="/admin/cm/channel/item/{{ kind }}/{{ item.id }}/reopen"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small">Reopen</button></form>{% endif %}
+{% if can_schedule and item.status in ('approved', 'scheduled') %}<form method="post" action="/admin/cm/channel/item/{{ kind }}/{{ item.id }}/schedule" class="row"><input type="hidden" name="csrf" value="{{ csrf }}">
+<input type="date" name="day" value="{{ item.scheduled_for.isoformat() if item.scheduled_for else '' }}" min="{{ today.isoformat() }}" aria-label="Date"><button class="btn small">Schedule for this date</button></form>
+{% if item.status == 'scheduled' %}<form method="post" action="/admin/cm/channel/item/{{ kind }}/{{ item.id }}/unschedule" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Remove the date</button></form>{% endif %}{% endif %}
+{% if can_publish and item.status in ('approved', 'scheduled') %}<form method="post" action="/admin/cm/channel/item/{{ kind }}/{{ item.id }}/publish-now" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn">Publish now</button></form>
+<p class="muted">Starts within a minute and then sends the parts in turn. Only one per day for each activity.</p>{% endif %}
+{% endif %}</section>
+{% endif %}
+
+{% if report %}<section class="card"><h2>Checks</h2>
+{% if report.blocking %}<p><span class="rag red"></span><b>Must fix before it can be approved</b></p><ul>{% for b in report.blocking %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+{% if report.uncertain %}<p><span class="rag amber"></span><b>Needs a person's eye</b></p><ul>{% for b in report.uncertain %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+{% if report.warnings %}<p><span class="rag"></span><b>Worth knowing</b></p><ul>{% for b in report.warnings %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+{% if not (report.blocking or report.uncertain or report.warnings) %}<p><span class="rag green"></span>Nothing to report.</p>{% endif %}
+<p class="muted">No validation source is configured yet, so an item can only be approved by an admin.</p></section>{% endif %}
+
+{% if can_edit and (not item or item.status != 'published') %}
+<section class="card"><h2>{{ 'Edit' if item else 'Content' }}</h2>
+<form method="post" action="{{ '/admin/cm/channel/item/' ~ kind ~ '/' ~ item.id ~ '/save' if item else '/admin/cm/channel/create' }}" class="stack">
+<input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kind" value="{{ kind }}">
+{% if kind == 'word' %}
+<label>Word<input name="word" value="{{ form.word }}" maxlength="120"></label>
+<label>Spelling (letter by letter; filled in if empty)<input name="spelling" value="{{ form.spelling }}"></label>
+<label>British IPA<input name="ipa" value="{{ form.ipa }}" placeholder="/ˈeləkwənt/"></label>
+<label>Part of speech<input name="part_of_speech" value="{{ form.part_of_speech }}" list="pos-list"></label>
+<datalist id="pos-list"><option value="verb"><option value="noun"><option value="adjective"><option value="adverb"><option value="preposition"><option value="conjunction"><option value="pronoun"><option value="determiner"><option value="interjection"></datalist>
+<label>Definition<textarea name="definition" rows="3">{{ form.definition }}</textarea></label>
+<label>In simple English<textarea name="simple_definition" rows="2">{{ form.simple_definition }}</textarea></label>
+<label>Other meanings (one per line)<textarea name="extra_meanings" rows="2">{{ form.extra_meanings }}</textarea></label>
+<label>How it is used<textarea name="usage_context" rows="3">{{ form.usage_context }}</textarea></label>
+<label>Formal or informal?<textarea name="formal_informal_notes" rows="2">{{ form.formal_informal_notes }}</textarea></label>
+<label>Common mistakes (one per line)<textarea name="common_mistakes" rows="3">{{ form.common_mistakes }}</textarea></label>
+<label>Synonyms (one per line)<textarea name="synonyms" rows="2">{{ form.synonyms }}</textarea></label>
+<label>Antonyms (one per line)<textarea name="antonyms" rows="2">{{ form.antonyms }}</textarea></label>
+<label>Related words (one per line)<textarea name="related_words" rows="2">{{ form.related_words }}</textarea></label>
+<label>Often confused with (one per line, like "elegant: graceful, not about speech")<textarea name="confusable_words" rows="2">{{ form.confusable_words }}</textarea></label>
+<label>Word forms (one per line, like "past: went"). Verb: base, present, past, past participle, present participle. Noun: singular, plural. Adjective: base, comparative, superlative. Write "not used" for a form that does not exist.<textarea name="grammar_forms" rows="5">{{ form.grammar_forms }}</textarea></label>
+<label>Examples (one per line, at least two)<textarea name="examples" rows="5">{{ form.examples }}</textarea></label>
+<fieldset><legend>Quick poll (part 6)</legend>
+<label>Question (up to 300 characters)<input name="poll_question" value="{{ form.poll_question }}"></label>
+<label>Options (one per line, 2 to 10, each up to 100 characters)<textarea name="poll_options" rows="4">{{ form.poll_options }}</textarea></label>
+<label>Number of the correct option (1, 2, 3...)<input name="poll_correct" value="{{ form.poll_correct }}" size="3"></label>
+<label>Explanation shown after answering (up to 200 characters)<input name="poll_explanation" value="{{ form.poll_explanation }}"></label></fieldset>
+<label>Audio: a Telegram file ID or an https link to an mp3 (optional; without it the post goes out without audio)<input name="audio" value="{{ audio }}"></label>
+{% elif kind == 'idiom' %}
+<label>Idiom<input name="idiom" value="{{ form.idiom }}" maxlength="200"></label>
+<label>Meaning<textarea name="meaning" rows="2">{{ form.meaning }}</textarea></label>
+<label>In simple English<textarea name="simple_explanation" rows="2">{{ form.simple_explanation }}</textarea></label>
+<label>Context<textarea name="context" rows="3">{{ form.context }}</textarea></label>
+<label>Situations where it fits (one per line)<textarea name="situations" rows="3">{{ form.situations }}</textarea></label>
+<label>Register<select name="register"><option value="">Choose</option>{% for r in registers %}<option value="{{ r }}" {{ 'selected' if form.register == r }}>{{ r }}</option>{% endfor %}</select></label>
+<label>Examples (one per line, at least two)<textarea name="examples" rows="4">{{ form.examples }}</textarea></label>
+<label>Common mistakes (one per line)<textarea name="common_mistakes" rows="3">{{ form.common_mistakes }}</textarea></label>
+<label>Similar idioms (one per line)<textarea name="similar_idioms" rows="2">{{ form.similar_idioms }}</textarea></label>
+<label>When not to use it<textarea name="when_not_to_use" rows="3">{{ form.when_not_to_use }}</textarea></label>
+{% else %}
+<label>Name of the sound (like "Voiceless th")<input name="name" value="{{ form.name }}" maxlength="60"></label>
+<label>British IPA<input name="ipa" value="{{ form.ipa }}" placeholder="/θ/"></label>
+<label>Kind<select name="sound_kind"><option value="">Choose</option><option value="vowel" {{ 'selected' if form.sound_kind == 'vowel' }}>vowel</option><option value="consonant" {{ 'selected' if form.sound_kind == 'consonant' }}>consonant</option></select></label>
+<label>Voicing (a consonant is voiced or voiceless)<select name="voicing"><option value="">Choose</option><option value="voiced" {{ 'selected' if form.voicing == 'voiced' }}>voiced</option><option value="voiceless" {{ 'selected' if form.voicing == 'voiceless' }}>voiceless</option></select></label>
+<label>How the sound is made<textarea name="production" rows="3">{{ form.production }}</textarea></label>
+<label>Tongue<textarea name="tongue" rows="2">{{ form.tongue }}</textarea></label>
+<label>Lips<textarea name="lips" rows="2">{{ form.lips }}</textarea></label>
+<label>Teeth<textarea name="teeth" rows="2">{{ form.teeth }}</textarea></label>
+<label>Airflow<textarea name="airflow" rows="2">{{ form.airflow }}</textarea></label>
+<label>Example words by position (one line each, like "initial: think, thin"; at least 3 words in all, up to 8 for each position. Add the IPA after a word if you like: "think /θɪŋk/")<textarea name="example_words_by_position" rows="3">{{ form.example_words_by_position }}</textarea></label>
+<label>Sounds it is confused with (one per line, like "/s/: the tongue stays behind the teeth")<textarea name="confusable_sounds" rows="3">{{ form.confusable_sounds }}</textarea></label>
+<label>What is the difference?<textarea name="differences" rows="3">{{ form.differences }}</textarea></label>
+<label>Common errors (one per line)<textarea name="common_errors" rows="3">{{ form.common_errors }}</textarea></label>
+<label>Exercises (JSON). Each one: concept (making, words, contrast or errors), title, instructions and questions. Every idea the lesson teaches needs at least one question.<textarea name="exercises" rows="12" spellcheck="false">{{ form.exercises }}</textarea></label>
+<label>Assessment questions (JSON, at least 3). Each one: concept, type, text, options, correct, explanation. The first one is also the channel's quick poll.<textarea name="assessment_questions" rows="10" spellcheck="false">{{ form.assessment_questions }}</textarea></label>
+<label>Audio (one per line, like "sound: FILE_ID_OR_LINK" and "think: FILE_ID_OR_LINK"; the word is matched to the example words). Without it the post and the lesson go out without audio.<textarea name="audio_file_ids" rows="4" spellcheck="false">{{ form.audio_file_ids }}</textarea></label>
+{% endif %}
+<button class="btn">{{ 'Save and check again' if item else 'Save and check' }}</button>
+{% if item and item.status in ('approved', 'scheduled') %}<p class="muted">Saving a change to an approved item sends it back for approval.</p>{% endif %}
+</form></section>
+{% endif %}
+
+{% if parts %}<section class="card"><h2>Preview: exactly what will be sent</h2>
+<p class="muted">{{ parts[0].of }} parts. Each part waits for the gap after the one before. The worker runs once a minute, so a part can arrive up to a minute after its time.</p>
+{% for p in parts %}<div class="part"><p><b>Part {{ p.part }}{% if p.piece > 1 %}.{{ p.piece }}{% endif %} of {{ p.of }}: {{ p.title }}</b>
+<small class="muted">{% if p.part == 1 and p.piece == 1 %}goes out at the posting time{% elif p.delay %}{{ p.delay | minsec }} after the previous part (about {{ p.at | minsec }} after the start){% else %}straight after the previous message{% endif %}</small>
+{% if p.kind == 'audio' %} <small class="muted">with audio</small>{% endif %}</p>
+{% if p.kind == 'poll' %}<div class="tg"><b>Poll:</b> {{ p.payload.question }}<ol>{% for o in p.payload.options %}<li>{{ o }}{% if loop.index0 == p.payload.correct_option_id %} <b>(correct)</b>{% endif %}</li>{% endfor %}</ol>{% if p.payload.explanation %}<small class="muted">{{ p.payload.explanation }}</small>{% endif %}</div>
+{% else %}<div class="tg">{{ p.text | tg_preview }}</div>{% endif %}</div>{% endfor %}</section>
+{% elif preview_error %}<section class="card"><p class="muted">{{ preview_error }}</p></section>{% endif %}
+{% endblock %}

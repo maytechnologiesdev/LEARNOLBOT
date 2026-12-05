@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Groups{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+<h1>Groups</h1>
+<p class="muted">Every group the bot is in. A group runs automation only while it is connected, switched on and passing the preflight (the bot is an admin with the rights it needs).</p>
+<section class="card"><div class="scroll"><table>
+<tr><th>Group</th><th>Status</th><th>Management</th><th>Preflight</th><th>Timezone</th><th>Last check</th><th></th></tr>
+{% for r in rows %}{% set c = r.chat %}{% set g = r.gs %}
+<tr><td><b>{{ c.title or 'Untitled group' }}</b><br><small class="muted">{{ '@' ~ c.username if c.username else c.chat_id }}</small></td>
+<td><span class="rag {{ 'green' if r.health == 'green' else ('amber' if r.health in ('amber', 'off') else ('red' if r.health == 'red' else '')) }}"></span>{{ c.status }}</td>
+<td>{{ 'on' if (g.active if g else true) else 'off' }}</td>
+<td>{% if r.gate %}<small>Stopped: {{ r.gate }}.</small>{% else %}Passing{% endif %}</td>
+<td>{{ c.timezone or 'not set' }}</td><td>{{ g.checked_at|cm_when if g else 'never' }}</td>
+<td><a href="/admin/cm/groups/{{ c.chat_id }}">Open</a></td></tr>
+{% else %}<tr><td colspan="7" class="muted">No group yet. Add the bot to a group and it appears here.</td></tr>{% endfor %}
+</table></div></section>
+{% endblock %}

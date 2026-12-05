@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Alerts{% endblock %}
+{% block content %}
+<h1>Alerts</h1>
+<p><a href="/admin/cm/alerts">Open</a> | <a href="/admin/cm/alerts?show=resolved">Resolved</a></p>
+<div class="scroll"><table>
+<tr><th>Severity</th><th>Type</th><th>Chat</th><th>Message</th><th>Seen</th><th>Last</th><th>Status</th><th>Notes</th><th></th></tr>
+{% for a in rows %}<tr><td><span class="rag {{ 'red' if a.severity == 'critical' else ('amber' if a.severity == 'warning' else 'green') }}"></span>{{ a.severity }}</td>
+<td>{{ a.type }}</td><td>{{ a.chat_id or '-' }}</td><td class="wrap">{{ a.message }}</td><td>x{{ a.occurrences }}</td><td>{{ a.last_seen_at | lagos }}</td><td>{{ a.status }}{% if a.acknowledged_by %} by {{ a.acknowledged_by }}{% endif %}</td>
+<td class="pre">{{ a.notes }}</td>
+<td>{% if can_manage and a.status != 'resolved' %}<form method="post" action="/admin/cm/alerts/{{ a.id }}"><input type="hidden" name="csrf" value="{{ csrf }}">
+<input name="note" placeholder="Note" aria-label="Note"><button class="btn small" name="action" value="note">Add note</button>
+{% if a.status == 'open' %}<button class="btn small" name="action" value="acknowledge">Acknowledge</button>{% endif %}
+<button class="btn small" name="action" value="resolve">Resolve</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="9" class="muted">None.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

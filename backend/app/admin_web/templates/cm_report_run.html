@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Report{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+{% set run = d.run %}{% set a = d.data %}
+<h1>{{ d.label }}</h1>
+<p class="muted">{{ d.chat.title or d.chat.chat_id }} | status <b>{{ run.status }}</b> | built {{ run.built_at|cm_when }} | posted {{ run.posted_at|cm_when }}. <a href="/admin/cm/reports/">Back to Reports</a></p>
+{% if can_run %}<form method="post" action="/admin/cm/reports/run/{{ run.id }}/post" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Post in the group again</button></form>
+<form method="post" action="/admin/cm/reports/run/{{ run.id }}/send" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Send the unsent private reports</button></form>{% endif %}
+
+<section class="card"><h2>Group analytics</h2>
+{% if not a %}<p class="muted">Not built yet.</p>{% else %}
+{% if d.analytics.source_purged_at %}<p><span class="rag amber"></span>The learners' own records behind this period were removed by retention on {{ d.analytics.source_purged_at|cm_when }}. This summary is what remains; it holds no learner.</p>{% endif %}
+<p>{{ a.participants }} learner(s) answered {{ a.answers }} question(s); {{ a.correct }} correct{% if a.accuracy is not none %} ({{ a.accuracy }}%){% endif %}. Active on {{ a.active_days }} day(s), {{ a.avg_daily_learners }} learner(s) a day on average. Participation: {{ a.participation.trend }}{% if a.participation.previous_learners is not none %} (previous period: {{ a.participation.previous_learners }} learner(s), {{ a.participation.previous_answers }} answers){% endif %}.{% if a.small_sample %} <b>Fewer than {{ a.min_responders }} learners: a rough guide only.</b>{% endif %}</p>
+<h3>Where the answers came from</h3>
+<ul>{% for s, v in a.by_source.items() %}<li>{{ SL.get(s, s) }}: {{ v.correct }} of {{ v.answers }} correct, {{ v.learners }} learner(s)</li>{% else %}<li class="muted">No answers.</li>{% endfor %}</ul>
+<h3>Ideas needing revision</h3>
+{% if a.revise %}<ul>{% for c in a.revise %}<li>{{ c.concept }}: {{ c.correct }} of {{ c.answers }} correct, {{ c.learners }} learner(s)</li>{% endfor %}</ul>{% else %}<p class="muted">None (an idea needs {{ a.min_responders }} learners and under {{ a.threshold }}% correct).</p>{% endif %}
+<div class="scroll"><table><tr><th>Concept</th><th>Answers</th><th>Correct</th><th>Learners</th></tr>{% for c in a.concepts %}<tr><td>{{ c.concept }}</td><td>{{ c.answers }}</td><td>{{ c.correct }}</td><td>{{ c.learners }}</td></tr>{% endfor %}</table></div>
+<h3>Hardest questions</h3>
+{% if a.hardest %}<ol>{% for q in a.hardest %}<li>{{ q.text }} <small class="muted">({{ q.source }}; {{ q.correct }} of {{ q.responders }} correct; answer: {{ q.correct_answer }})</small></li>{% endfor %}</ol>{% else %}<p class="muted">None with at least {{ a.min_responders }} responders.{% if a.hardest_hidden %} {{ a.hardest_hidden }} missed question(s) had fewer.{% endif %}</p>{% endif %}
+<h3>Participation by day</h3>
+<div class="scroll"><table><tr><th>Day</th><th>Learners</th><th>Answers</th></tr>{% for x in a.daily %}<tr><td>{{ x.day }}</td><td>{{ x.learners }}</td><td>{{ x.answers }}</td></tr>{% endfor %}</table></div>
+{% endif %}</section>
+
+{% if d.personal %}
+<section class="card"><h2>Leaderboard</h2>
+<div class="scroll"><table><tr><th>Rank</th><th>Learner</th><th>Username</th><th>Score</th><th>Answered</th><th>Correct</th><th>Accuracy</th></tr>
+{% for b in d.board %}<tr><td>{{ b.rank }}</td><td>{{ b.learner_id }}</td><td>{{ b.username_snapshot or '-' }}</td><td>{{ b.score|round|int }}</td><td>{{ b.answered }}</td><td>{{ b.correct }}</td><td>{{ b.accuracy }}%</td></tr>
+{% else %}<tr><td colspan="7" class="muted">Nobody is listed.</td></tr>{% endfor %}</table></div></section>
+<section class="card"><h2>Private reports ({{ d.reports|length }})</h2>
+<p class="muted">Sent {{ d.sent['sent'] }}, waiting {{ d.sent[''] }}, never started the bot {{ d.sent['unreachable'] }}, in doubt {{ d.sent['unconfirmed'] }}, skipped {{ d.sent['skipped'] }}.</p>
+<div class="scroll"><table><tr><th>Learner</th><th>Username</th><th>Answered</th><th>Correct</th><th>Accuracy</th><th>Strengths</th><th>To work on</th><th>Trend</th><th>Sent</th></tr>
+{% for r in d.reports %}<tr><td>{{ r.learner_id }}</td><td>{{ r.username_snapshot or '-' }}</td><td>{{ r.answered }}</td><td>{{ r.correct }}</td><td>{{ r.accuracy }}%</td><td>{{ r.strengths|join(', ') }}</td><td>{{ r.weaknesses|join(', ') }}</td><td>{{ r.record.get('trend', '') }}</td><td>{{ r.status or 'waiting' }}</td></tr>{% endfor %}</table></div></section>
+{% else %}<p class="muted">Learner names, the leaderboard and the private reports are shown to the Owner and Moderators only.</p>{% endif %}
+<section class="card"><h2>Messages in the group</h2>
+<div class="scroll"><table><tr><th>Key</th><th>Status</th><th>Sent</th><th>Error</th></tr>{% for m in d.messages %}<tr><td>{{ m.msg_key }}</td><td>{{ m.status }}</td><td>{{ m.sent_at|cm_when }}</td><td>{{ m.error }}</td></tr>{% else %}<tr><td colspan="4" class="muted">Nothing posted yet.</td></tr>{% endfor %}</table></div></section>
+{% endblock %}

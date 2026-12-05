@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ d.s.title }}{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+{% set s = d.s %}
+<h1>{{ s.title }}</h1>
+<p class="muted">{{ s.kind }} session in {{ d.chat.title or d.chat.chat_id }}, {{ s.day }}{% if s.is_test %}, a test{% endif %}. <a href="/admin/cm/sessions/">All sessions</a></p>
+
+<section class="card"><h2>Now</h2>
+<table>
+<tr><td>Status</td><td><b>{{ s.status }}</b>{% if s.pause_reason and s.status in ('paused', 'cancelled') %} &mdash; {{ s.pause_reason }}{% endif %}</td></tr>
+<tr><td>Where it is</td><td>{{ d.where }}</td></tr>
+<tr><td>Started</td><td>{{ s.started_at|cm_when }}{% if s.ended_at %}; ended {{ s.ended_at|cm_when }}{% endif %}</td></tr>
+<tr><td>Plan</td><td>{{ d.counts.sections }} section(s), {{ d.counts.concepts }} concept(s), {{ d.counts.questions }} prepared question(s)</td></tr>
+</table>
+{% for w in d.warnings %}<p class="muted">{{ w }}</p>{% endfor %}
+{% if can_control and s.status in ('scheduled', 'running', 'paused') %}<div class="row">
+{% if s.status == 'paused' %}<form method="post" action="/admin/cm/sessions/{{ s.id }}/resume" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small">Resume</button></form>
+{% else %}<form method="post" action="/admin/cm/sessions/{{ s.id }}/pause" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Pause</button></form>{% endif %}
+<form method="post" action="/admin/cm/sessions/{{ s.id }}/cancel" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Cancel for good</button></form></div>{% endif %}
+</section>
+
+<section class="card"><h2>Group performance</h2>
+{% set g = d.summary %}
+{% if g.answers %}<p>Correct: <b>{{ g.correct_pct }}%</b> ({{ g.correct }} of {{ g.answers }} answers). Incorrect: <b>{{ g.incorrect_pct }}%</b> ({{ g.incorrect }} of {{ g.answers }} answers). {{ g.participants }} learner(s) took part.</p>
+{% if g.hardest %}<p><b>Highest-failure questions</b></p><ul>{% for h in g.hardest %}<li>{{ h.text }} &mdash; {{ h.pct }}% correct ({{ h.responders }} answered)</li>{% endfor %}</ul>{% endif %}
+{% if g.needs_work %}<p><b>Concepts needing more work</b>: {{ g.needs_work|join(', ') }}</p>{% endif %}
+{% else %}<p class="muted">No answers yet.</p>{% endif %}</section>
+
+<section class="card"><h2>Threshold and loop settings</h2>
+<p class="muted">These belong to this session only and apply from the next decision. The group's own defaults are on the Groups page.</p>
+<table>{% for x in d.settings %}<tr><td>{{ x.label }}</td><td>{{ x.value }}</td>
+<td>{% if can_control and s.status in ('scheduled', 'running', 'paused') %}<form method="post" action="/admin/cm/sessions/{{ s.id }}/setting" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="key" value="{{ x.key }}"><input type="text" name="value" size="5" aria-label="{{ x.label }}"> <button class="btn small ghost">Change</button></form>{% endif %}</td></tr>{% endfor %}</table></section>
+
+<section class="card"><h2>Sections</h2><table><tr><th>#</th><th>Section</th><th>Status</th><th>Mastery</th><th>Re-teach loops</th></tr>
+{% for x in d.sections %}<tr><td>{{ x.position + 1 }}</td><td>{{ x.title }}</td><td>{{ x.status }}</td><td>{{ x.mastery_rate if x.mastery_rate is not none else 'not enough answers' }}</td><td>{{ x.loops_used }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No section has started.</td></tr>{% endfor %}</table></section>
+
+<section class="card"><h2>By concept</h2><div class="scroll"><table><tr><th>Concept</th><th>Questions asked</th><th>Last result</th><th>Re-teach loops</th><th>All answers</th><th>Flag</th></tr>
+{% for c in d.concepts %}<tr><td>{{ c.concept }}</td><td>{{ c.asked }}</td><td>{{ (c.last_rate ~ '% (' ~ c.last_responders ~ ' answered)') if c.last_rate is not none else 'no answers' }}</td><td>{{ c.loops }}</td><td>{{ c.correct|cm_pct(c.answers) }}</td><td>{{ 'flagged for revision' if c.flagged else '' }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Nothing asked yet.</td></tr>{% endfor %}</table></div></section>
+
+<section class="card"><h2>By question</h2><div class="scroll"><table><tr><th>Concept</th><th>Go</th><th>Type</th><th>Question</th><th>Status</th><th>Understanding</th><th>Skipped</th></tr>
+{% for q in d.questions %}<tr><td>{{ q.concept }}</td><td>{{ q.attempt_no }}</td><td>{{ d.type_label.get(q.type, q.type) }}</td><td>{{ q.text }}</td><td>{{ q.status }}</td>
+<td>{{ q.correct_count|cm_pct(q.responders) if q.status == 'closed' else '' }}</td><td>{{ q.skipped_count if q.status == 'closed' else '' }}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">Nothing asked yet.</td></tr>{% endfor %}</table></div></section>
+
+<section class="card"><h2>Individual performance</h2>
+<p class="muted">For admins only. Learners are never named next to their mistakes in the group. Strengths and areas to improve use every session in this group, and a concept counts after two answers.</p>
+<div class="scroll"><table><tr><th>Learner (Telegram ID)</th><th>Answers in this session</th><th>Correct in this session</th><th>All time</th><th>Strengths</th><th>Areas to improve</th></tr>
+{% for ls, n, ok in d.learners %}<tr><td>{{ ls.learner_id }}{% if ls.username_snapshot %}<br><small class="muted">@{{ ls.username_snapshot }}</small>{% endif %}</td><td>{{ n }}</td><td>{{ ok|cm_pct(n) }}</td>
+<td>{{ ls.correct|cm_pct(ls.answered) }}</td><td>{{ ls.strengths|join(', ') or 'not enough answers yet' }}</td><td>{{ ls.weaknesses|join(', ') or 'none yet' }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Nobody has answered yet.</td></tr>{% endfor %}</table></div></section>
+
+{% if d.remaining %}<section class="card"><h2>Left to carry over</h2><p class="muted">The session stopped at its time limit. Completed sections and concepts are saved and are not repeated.</p>
+<ul>{% for x in d.remaining.sections %}<li>{{ x.title }}: {{ x.concepts|map(attribute='name')|join(', ') }}</li>{% endfor %}</ul></section>{% endif %}
+{% endblock %}

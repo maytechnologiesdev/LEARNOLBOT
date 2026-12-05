@@ -1,0 +1,9 @@
+# Automatic HTTPS (Let's Encrypt) for {$DOMAIN}. Point the domain's A record at this server first.
+{$DOMAIN} {
+	encode gzip
+	# Internal and deep-health routes are for the platform, not the internet.
+	@private path /internal/* /health/deep
+	respond @private 404
+	reverse_proxy api:8000
+	header -Server
+}

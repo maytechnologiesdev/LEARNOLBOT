@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Post history{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+<h1>Post history</h1>
+<div class="scroll"><table><tr><th>Date</th><th>Activity</th><th>Item</th><th>How</th><th>Status</th><th>Parts sent</th><th>Started</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.post.post_date | cm_d }}</td><td>{{ 'Word of the Day' if r.post.content_type == 'word' else 'Idiom of the Day' }}</td><td>{{ r.item }}</td>
+<td>{{ r.post.mode }}{% if r.post.requested_by != 'bot' %} <small class="muted">({{ r.post.requested_by }})</small>{% endif %}</td>
+<td><span class="rag {{ 'green' if r.post.status == 'completed' else ('amber' if r.post.status in ('running', 'stopped') else 'red') }}"></span>{{ r.post.status }}</td>
+<td>{{ r.sent }} of {{ r.post.parts_total }}</td><td>{{ r.post.started_at | cm_dt }}</td><td><a class="btn small ghost" href="/admin/cm/channel/post/{{ r.post.id }}">Open</a></td></tr>
+{% else %}<tr><td colspan="8" class="muted">Nothing has been posted yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

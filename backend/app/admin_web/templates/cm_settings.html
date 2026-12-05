@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Channel settings{% endblock %}
+{% block content %}
+<h1>Channel and group settings</h1>
+<form method="get" class="row"><select name="chat" aria-label="Whose settings"><option value="">Global defaults</option>
+{% for c in chats %}<option value="{{ c.chat_id }}" {{ 'selected' if chat_id == c.chat_id }}>{{ c.title }} ({{ c.type }})</option>{% endfor %}</select><button class="btn small">Show</button></form>
+<p class="muted">Order of precedence: built-in default, then global value, then this chat's value, then an admin override. Times are in the chat's own timezone.</p>
+<div class="scroll"><table><tr><th>Setting</th><th>Current value</th><th>Change</th></tr>
+{% for key, val in fields %}<tr><td>{{ key }}</td><td><small>{{ val if val is not none else 'not set' }}</small></td><td>
+{% if (chat_id is none and can_global) or (chat_id is not none and can_chat) or can_override %}
+<form method="post" action="/admin/cm/settings" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="key" value="{{ key }}"><input type="hidden" name="chat" value="{{ chat_id if chat_id is not none else '' }}">
+<input name="value" value="{{ val if val is not none and key != 'assignment_table' else '' }}" aria-label="New value for {{ key }}">
+{% if can_override %}<label><input type="checkbox" name="override" value="1"> override</label>{% endif %}
+<button class="btn small">Save</button><button class="btn small ghost" name="clear" value="1">Clear</button></form>{% else %}<span class="muted">read only</span>{% endif %}
+</td></tr>{% endfor %}</table></div>
+{% if can_admins %}<section class="card"><h2>Team</h2>
+<table><tr><th>Name</th><th>Role</th><th>Telegram ID</th><th>Web user</th><th></th></tr>
+{% for t in team %}<tr><td>{{ t.name }}</td><td>{{ t.role }}</td><td>{{ t.telegram_id or '-' }}</td><td>{{ t.web_username or '-' }}</td>
+<td><form method="post" action="/admin/cm/team/{{ t.admin_id }}/remove"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Remove</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="muted">Only the Super Admin (Owner) so far.</td></tr>{% endfor %}</table>
+<form method="post" action="/admin/cm/team" class="row"><input type="hidden" name="csrf" value="{{ csrf }}">
+<input name="name" placeholder="Name" aria-label="Name"><select name="new_role" aria-label="Role">{% for r in roles_list %}<option>{{ r }}</option>{% endfor %}</select>
+<input name="telegram_id" placeholder="Telegram ID" aria-label="Telegram ID"><input name="web_username" placeholder="or web username" aria-label="Web username"><button class="btn small">Add or change</button></form></section>{% endif %}
+{% endblock %}

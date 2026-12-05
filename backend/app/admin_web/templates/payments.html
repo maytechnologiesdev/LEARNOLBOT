@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Payments{% endblock %}
+{% block content %}
+<h1>Payments</h1>
+<p class="muted">Verify against the bank record only. Screenshots are not evidence.</p>
+<div id="requests" data-fragment="requests">{% include "_requests.html" %}</div>
+<section class="card"><h2>Recently closed</h2>
+<div class="scroll"><table>
+<tr><th>Reference</th><th>Amount</th><th>Status</th><th>Learner</th><th>Updated</th></tr>
+{% for req, pay in recent %}<tr><td>{{ req.reference }}</td><td>{{ req.amount_kobo | naira }}</td><td>{{ req.status }}</td><td>{{ req.telegram_id }}</td><td>{{ req.updated_at | lagos }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">None yet.</td></tr>{% endfor %}
+</table></div></section>
+{% endblock %}

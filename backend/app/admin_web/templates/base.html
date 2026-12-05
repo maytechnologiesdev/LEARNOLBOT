@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{% block title %}Admin{% endblock %} · MAY LEARNOL</title>
+<link rel="stylesheet" href="/admin/static/admin.css">
+</head>
+<body data-csrf="{{ csrf }}" data-authed="{{ 1 if auth else 0 }}">
+{% if auth %}
+<header class="top">
+  <a class="brand" href="/admin/">MAY LEARNOL <span>Admin</span></a>
+  <nav>
+    <a href="/admin/" class="{{ 'on' if path == '/admin/' }}">Overview</a>
+    <a href="/admin/payments" class="{{ 'on' if path.startswith('/admin/payments') }}">Payments <b class="pill" data-stat="awaiting_verification" hidden></b></a>
+    <a href="/admin/codes" class="{{ 'on' if path.startswith('/admin/codes') }}">Codes</a>
+    <a href="/admin/subscriptions" class="{{ 'on' if path.startswith('/admin/subscriptions') }}">Subscriptions</a>
+    <a href="/admin/locked" class="{{ 'on' if path.startswith('/admin/locked') }}">Locked <b class="pill warn" data-stat="locked" hidden></b></a>
+    <a href="/admin/settings" class="{{ 'on' if path.startswith('/admin/settings') }}">Settings</a>
+    <a href="/admin/cm/" class="{{ 'on' if path.startswith('/admin/cm') }}">Channel &amp; group</a>
+    <a href="/admin/audit" class="{{ 'on' if path.startswith('/admin/audit') }}">Audit</a>
+  </nav>
+  <div class="right">
+    <button type="button" id="bell" class="bell" aria-label="Notifications">🔔 <b class="pill warn" id="bell-count" hidden></b></button>
+    <a href="/admin/account" class="user">{{ auth.username }}</a>
+    <form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Sign out</button></form>
+  </div>
+</header>
+<div id="bell-panel" class="panel" hidden><div id="bell-list"></div><button type="button" id="bell-read" class="link">Mark all read</button></div>
+{% endif %}
+<main>
+{% if flash %}<div class="flash {{ flash.k }}" role="status">{{ flash.m }}</div>{% endif %}
+{% block content %}{% endblock %}
+</main>
+<div id="toast" class="toast" hidden></div>
+<script src="/admin/static/admin.js" defer></script>
+</body>
+</html>

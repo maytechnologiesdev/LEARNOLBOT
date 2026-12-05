@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Admin sign in</h1>
+  {% if not configured %}<p class="muted">The admin website is not configured yet.</p>{% endif %}
+  <form method="post" action="/admin/login" autocomplete="off">
+    <input type="hidden" name="ltoken" value="{{ ltoken }}">
+    <label>Username <input name="username" required autofocus autocapitalize="characters"></label>
+    <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="btn">Sign in</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Tests{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+<h1>Mock tests and examinations</h1>
+<p class="muted">Every Saturday the group has a mock test (20 questions, timed) and every few weeks an examination (40 to 60 questions in sections). Each learner takes it privately with the bot, through a button posted in the group; the group is never locked. The group gets a summary and a leaderboard, and each learner a private result. You are signed in as {{ role or 'no channel role' }}.</p>
+
+{% for g in groups %}{% set chat = g.chat %}
+<section class="card"><h2>{{ chat.title or chat.chat_id }}</h2>
+<p>{% if not g.tz_ok %}<span class="rag red"></span>The group has no timezone, so no test can be timed.{% elif g.paused %}<span class="rag amber"></span>Tests are <b>paused</b>.{% else %}<span class="rag green"></span>On.{% endif %}
+<small class="muted">{% if g.mock_time %}Mock test: {{ g.cfg['schedule.group.mock_test_weekday'] }} at {{ g.mock_time }}.{% else %}<span class="rag amber"></span>No mock test time is set, so no mock test is held.{% endif %}
+{% if g.exam_first %} Examination: first on {{ g.exam_first }}, then every {{ g.weeks }} weeks.{% else %} No first examination date is set, so no examination is held.{% endif %}</small></p>
+{% if g.upcoming %}<p class="muted">Planned by the settings in the next days: {% for k, d in g.upcoming %}{{ 'examination' if k == 'exam' else 'mock test' }} on {{ d }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+{% if can_run %}<form method="post" action="/admin/cm/tests/programme" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ chat.chat_id }}"><input type="hidden" name="paused" value="{{ 'false' if g.paused else 'true' }}"><button class="btn small ghost">{{ 'Resume' if g.paused else 'Pause' }} tests</button></form>{% endif %}
+
+<h3>Tests</h3>
+<div class="scroll"><table><tr><th>Day</th><th>Kind</th><th>Status</th><th>Opens (UTC)</th><th>Questions</th><th>Tapped</th><th>Started</th><th>Finished</th><th>Not delivered</th><th>Preflight</th><th></th></tr>
+{% for i in g['items'] %}{% set t = i.t %}<tr><td>{{ t.local_date }}</td><td>{{ 'Examination' if t.kind == 'exam' else 'Mock test' }}</td>
+<td><span class="rag {{ 'green' if t.status in ('ready', 'open', 'released') else ('amber' if t.status in ('planned', 'draft', 'closed') else ('red' if t.status == 'missed' else '')) }}"></span>{{ t.status }}</td>
+<td>{{ t.scheduled_for|cm_when }}</td><td>{{ i.questions }} of {{ t.question_count }}</td><td>{{ i.tapped }}</td><td>{{ i.started }}</td><td>{{ i.finished }}</td>
+<td>{% if i.undelivered %}<span class="rag red"></span>{{ i.undelivered }}{% else %}0{% endif %}</td><td>{{ i.preflight or '-' }}</td><td><a href="/admin/cm/tests/{{ t.id }}">Open</a></td></tr>
+{% else %}<tr><td colspan="11" class="muted">No test yet. The first is made a week ahead once a time is set below.</td></tr>{% endfor %}</table></div>
+
+{% if can_manage %}<h3>Schedule a test by hand</h3>
+<form method="post" action="/admin/cm/tests/schedule" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ chat.chat_id }}">
+<select name="kind" aria-label="Kind"><option value="mock">Mock test</option><option value="exam">Examination</option></select>
+<input name="day" placeholder="YYYY-MM-DD" aria-label="Date"><input name="clock" placeholder="HH:MM" aria-label="Time">
+<input name="duration" placeholder="Timer, minutes" aria-label="Timer in minutes"><input name="pass_mark" placeholder="Pass mark %" aria-label="Pass mark"><input name="window_hours" placeholder="Window, hours" aria-label="Window in hours">
+<button class="btn small">Schedule</button></form>
+<p class="muted">Times are in the group's own time. Empty boxes use the settings below. The questions are built from the lessons taught in the cycle a day before it opens, unless you write them on the test's page.</p>
+
+<h3>Settings for this group</h3>
+<div class="scroll"><table><tr><th>Setting</th><th>Value</th><th></th></tr>
+{% for f in g.settings %}<tr><td>{{ f.label }}</td><td colspan="2"><form method="post" action="/admin/cm/tests/setting" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ chat.chat_id }}"><input type="hidden" name="key" value="{{ f.key }}"><input name="value" value="{{ f.value if f.value is not none else '' }}" aria-label="{{ f.label }}"><button class="btn small ghost">Save</button></form></td></tr>{% endfor %}</table></div>{% endif %}
+</section>
+{% else %}<p class="muted">No group is registered yet.</p>{% endfor %}
+{% endblock %}

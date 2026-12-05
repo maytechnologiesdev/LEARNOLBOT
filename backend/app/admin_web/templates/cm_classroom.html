@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Classroom{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+<h1>Classroom</h1>
+<p class="muted">The daily class: the morning review, the topic announcement, the reminder, the class itself with its final assessment, and the classroom lock. You are signed in as {{ role or 'no channel role' }}. Times and thresholds are set per group on the <a href="/admin/cm/groups/">Groups page</a>.</p>
+
+{% for g in groups %}{% set chat = g.chat %}{% set s = g.session %}
+<section class="card"><h2>{{ chat.title or chat.chat_id }}</h2>
+{% if not g.tz_ok %}<p class="muted">This group has no timezone yet, so no class is scheduled. Set it on the <a href="/admin/cm/">Overview</a>.</p>{% else %}
+<table>
+<tr><td>Today ({{ g.day }})</td><td>
+{% if g.paused %}<span class="rag amber"></span>The daily class is <b>paused</b> for this group.
+{% elif s %}<span class="rag {{ 'green' if s.status in ('running', 'done') else ('amber' if s.status in ('paused', 'unfinished', 'scheduled') else '') }}"></span><b>{{ s.title }}</b>: {{ s.status }}{% if s.pause_reason and s.status in ('paused', 'cancelled') %} &mdash; {{ s.pause_reason }}{% endif %}. <a href="/admin/cm/sessions/{{ s.id }}">Open the session</a>
+{% elif g.class_day and g.class_day.outcome %}<span class="rag amber"></span>No class today: {{ g.class_day.outcome }}{% if g.class_day.note %} ({{ g.class_day.note }}){% endif %}.
+{% else %}<span class="muted">Nothing queued yet. The topic is announced at {{ g.clock.review or 'the review time' }} (local time) and the class starts at {{ g.clock.class_start or 'its start time' }}.</span>{% endif %}</td></tr>
+<tr><td>Today's lesson</td><td>{% if g.lesson %}<a href="/admin/cm/classroom/lesson/{{ g.lesson.id }}">{{ g.lesson.topic }}</a>{% else %}<span class="muted">not chosen yet</span>{% endif %}</td></tr>
+<tr><td>Carry-over</td><td>{% if g.carry %}<b>{{ g.carry.topic }}</b>: {{ g.carry.sections|length }} unfinished section(s) will be finished first at the next class (once).{% else %}<span class="muted">Nothing is waiting.</span>{% endif %}
+{% if g.last and g.last.dropped %}<br><small class="muted">Last class: {{ g.last.dropped|length }} section(s) were unfinished a second time and are left for the take-away summary: {% for x in g.last.dropped %}{{ x.title }}{% if not loop.last %}, {% endif %}{% endfor %}.</small>{% endif %}</td></tr>
+<tr><td>Preflight</td><td>{% if g.pre %}<span class="rag {{ 'green' if g.pre.status == 'ready' else ('amber' if g.pre.status == 'at_risk' else 'red') }}"></span>{{ g.pre.status }} <small class="muted">(checked {{ g.pre.checked_at|cm_when }})</small>
+{% for c in g.pre.checks %}{% if c.status in ('fail', 'warn') %}<br><small>{{ c.label }}: {{ c.detail }}</small>{% endif %}{% endfor %}{% else %}<span class="muted">Not checked yet for today.</span>{% endif %}</td></tr>
+<tr><td>Classroom lock</td><td>{% if g.lock %}<span class="rag amber"></span><b>Locked</b> ({{ g.lock.status }}) for {{ g.lock_minutes }} minute(s).{% else %}<span class="rag green"></span>Not locked.{% endif %} <small class="muted">{{ 'Locking is on for this group.' if g.gs.restriction_enabled else 'Locking is off for this group (Groups page).' }}</small></td></tr>
+<tr><td>Lessons ready</td><td>{{ g.runway }} day(s) of approved lessons.</td></tr>
+</table>
+<div class="row">
+{% if can_control %}<form method="post" action="/admin/cm/classroom/start-now" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ chat.chat_id }}"><button class="btn small">Start class now</button></form>
+<form method="post" action="/admin/cm/classroom/programme" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ chat.chat_id }}"><input type="hidden" name="paused" value="{{ 'false' if g.paused else 'true' }}"><button class="btn small ghost">{{ 'Resume the daily class' if g.paused else 'Pause the daily class' }}</button></form>{% endif %}
+{% if can_unlock and g.lock %}<form method="post" action="/admin/cm/classroom/unlock" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ chat.chat_id }}"><button class="btn small">Unlock now</button></form>{% endif %}
+</div>
+<p class="muted">Pause, resume or cancel a class that is already queued or running on its session page. Unlock now also pauses a running class, so it does not lock the group again.</p>
+{% endif %}</section>
+
+<section class="card"><h2>Mistakes seen in {{ chat.title or chat.chat_id }}</h2>
+<p class="muted">From the group's messages in the last 14 days. Only anonymised examples are kept: no name, no message, no record of who wrote what. An example is shown only after it has been seen {{ g.cfg['class.mistake_min_count'] }} times. {{ 'Analysis is on.' if g.cfg['class.analysis_enabled'] else 'Analysis is switched off for this group.' }}</p>
+{% if g.digest.total %}<table><tr><th>Category</th><th>Times seen</th></tr>{% for cat, n in g.digest.totals.items() %}<tr><td>{{ cat }}</td><td>{{ n }}</td></tr>{% endfor %}</table>
+{% if g.digest.examples %}<p><b>Most common examples</b></p><ul>{% for e in g.digest.examples %}<li>{{ e.example }} <small class="muted">({{ e.category }}, {{ e.count }} times)</small></li>{% endfor %}</ul>{% endif %}
+{% if g.digest.withheld %}<p class="muted">{{ g.digest.withheld }} rarer example(s) are withheld.</p>{% endif %}
+{% else %}<p class="muted">No mistakes recorded yet.</p>{% endif %}</section>
+
+<section class="card"><h2>Lessons for {{ chat.title or chat.chat_id }}</h2>
+<p class="muted">{% for st, n in counts[chat.chat_id].items() %}{{ st }}: {{ n }}{% if not loop.last %} &middot; {% endif %}{% endfor %}. A class uses an approved lesson: the one an admin chose for today, then one set for the date, then the queue (lessons that cover concepts flagged for revision come first).</p>
+<div class="scroll"><table><tr><th>Lesson</th><th>Status</th><th>Day</th><th>Source</th><th></th></tr>
+{% for p in lessons[chat.chat_id] %}<tr><td><a href="/admin/cm/classroom/lesson/{{ p.id }}">{{ p.topic }}</a>{% if p.carryover_flag %} <small class="muted">carried over</small>{% endif %}{% if p.priority %} <small class="muted">chosen for today</small>{% endif %}</td>
+<td><span class="rag {{ 'green' if p.status in ('approved', 'scheduled', 'used') else ('amber' if p.status in ('draft', 'flagged') else '') }}"></span>{{ p.status }}</td>
+<td>{{ p.day or '' }}</td><td>{{ p.origin }}</td>
+<td>{% if can_replace and p.status == 'approved' and not p.carryover_flag %}<form method="post" action="/admin/cm/classroom/replace-today" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ chat.chat_id }}"><input type="hidden" name="plan_id" value="{{ p.id }}"><button class="btn small ghost">Use today</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No lesson yet.</td></tr>{% endfor %}</table></div>
+
+{% if can_content %}
+<h3>Write a lesson</h3>
+<form method="post" action="/admin/cm/classroom/lessons/create"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ chat.chat_id }}">
+<p class="muted">A lesson is a JSON object: topic, introduction, objectives, what learners should understand, an optional study time, sections of concepts with their questions, and a final assessment (questions that name a concept). It is checked before it is saved, and saved as a draft.</p>
+<textarea name="lesson" rows="14" aria-label="Lesson (JSON)">{{ sample }}</textarea>
+<button class="btn small">Save as draft</button></form>
+<h3>Ask the AI helper for a draft</h3>
+<form method="post" action="/admin/cm/classroom/lessons/generate" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ chat.chat_id }}">
+<label>Topic (empty lets it choose) <input type="text" name="topic" maxlength="120"></label>
+<label>Guidance (optional) <input type="text" name="hint" maxlength="300" size="40"></label>
+<button class="btn small ghost">Generate a draft</button></form>
+<p class="muted">The draft is never used until you approve it. What the helper says it is unsure about makes the lesson flagged. Ideas flagged for revision and the number of mistakes per category (no names) are given to it; no learner data is.</p>
+{% endif %}</section>
+{% else %}<p class="muted">No group is registered yet. Add the bot to a group first (see the Groups page).</p>{% endfor %}
+{% endblock %}

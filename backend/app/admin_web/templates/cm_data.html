@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Data{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+<h1>Retention and deletion</h1>
+<p class="muted">Learner records are kept for the retention period (12 months unless you change it). Every day at 02:30 UTC the bot first summarises each week and month that is about to lose its learner records (the analytics keep it, with no learner in it), then removes the old records. A learner can also ask for their data to be deleted. Everything here is logged. You are signed in as {{ role or 'no channel role' }}.</p>
+
+<section class="card"><h2>Retention</h2>
+<p>{% if d.enabled %}<span class="rag green"></span>The daily run is on.{% else %}<span class="rag amber"></span>The daily run is <b>off</b>: old records are not being removed.{% endif %} Default period: {{ d.global_months }} month(s).</p>
+<div class="scroll"><table><tr><th>Group</th><th>Kept for (months)</th><th>Records older than</th><th>Learners on record</th><th>Periods summarised</th><th>Of which source removed</th>{% if can_data %}<th></th>{% endif %}</tr>
+{% for g in d.groups %}<tr><td>{{ g.chat.title or g.chat.chat_id }}</td><td>{{ g.months }}</td><td>{{ g.cutoff }}</td><td>{{ g.learners }}</td><td>{{ g.analytics }}</td><td>{{ g.purged }}</td>
+{% if can_data %}<td><form method="post" action="/admin/cm/data/months" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ g.chat.chat_id }}"><input name="value" placeholder="months" aria-label="Months"><button class="btn small ghost">Set</button></form></td>{% endif %}</tr>{% endfor %}</table></div>
+<p class="muted">Removed when older than the period: {% for k, label in d.targets %}{{ label }}{% if not loop.last %}; {% endif %}{% endfor %}. Kept: the analytics, the audit log, the deletion log.</p>
+{% if can_data %}<form method="post" action="/admin/cm/data/retention" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small">Run retention now</button></form>{% endif %}
+<h3>Recent runs</h3>
+<div class="scroll"><table><tr><th>Started</th><th>Kind</th><th>By</th><th>Status</th><th>Rows removed</th><th>Error</th></tr>
+{% for r in d.runs %}<tr><td>{{ r.started_at|cm_when }}</td><td>{{ r.kind }}</td><td>{{ r.actor }}</td><td>{{ r.status }}</td><td>{{ (r.detail.get('totals') or {}).values()|sum }}</td><td>{{ r.error }}</td></tr>{% else %}<tr><td colspan="6" class="muted">No run yet.</td></tr>{% endfor %}</table></div></section>
+
+<section class="card"><h2>Deletion on request</h2>
+<p class="muted">Removes the learner's records from the groups: {% for k, label in d.deletion_targets %}{{ label }}{% if not loop.last %}; {% endif %}{% endfor %}. Group totals that no longer say who answered stay, and so do messages already posted in Telegram (delete those in the group). The learner's account, level, words and subscription are not touched: use the privacy procedure for those. A learner can ask for this themselves with /deletemydata.</p>
+{% if can_data %}<form method="post" action="/admin/cm/data/delete" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input name="learner_id" placeholder="Learner's Telegram ID" aria-label="Learner ID"><input name="confirm" placeholder="Type the ID again to confirm" aria-label="Confirm the ID"><input name="chat_id" placeholder="Group ID (empty = every group)" aria-label="Group ID"><button class="btn small">Delete this learner's records</button></form>
+<form method="post" action="/admin/cm/data/replay" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Carry out every finished deletion again</button></form>
+<p class="muted">Use the second button after a backup has been restored, before anyone can see the data again. Only records that existed when each deletion was done are removed.</p>{% else %}<p class="muted">Only the Owner can delete a learner's records.</p>{% endif %}
+<h3>Deletion log</h3>
+<div class="scroll"><table><tr><th>Requested</th><th>Learner</th><th>Group</th><th>By</th><th>Status</th><th>Done</th><th>Rows removed</th><th>Learner told</th></tr>
+{% for x in d.deletions %}<tr><td>{{ x.requested_at|cm_when }}</td><td>{{ x.learner_id }}</td><td>{{ x.chat_id or 'every group' }}</td><td>{{ x.source }}{% if x.source == 'admin' %}: {{ x.requested_by }}{% endif %}</td><td>{{ x.status }}</td><td>{{ x.completed_at|cm_when }}</td><td>{{ x.counts.values()|sum }}</td><td>{{ x.notice_status or '-' }}</td></tr>{% else %}<tr><td colspan="8" class="muted">No request yet.</td></tr>{% endfor %}</table></div></section>
+{% endblock %}

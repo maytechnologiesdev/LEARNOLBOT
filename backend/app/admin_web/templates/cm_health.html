@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Health Centre{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+<h1>Health Centre</h1>
+<p class="muted">What is wrong now, and what is about to go wrong. The numbers are measured every five minutes; an alert closes by itself when its problem is gone. You are signed in as {{ role or 'no channel role' }}.</p>
+
+<section class="card"><h2><span class="rag {{ d.headline }}"></span>Overview</h2>
+<table>{% for a in d.areas %}<tr><td><span class="rag {{ a.status }}"></span>{{ a.label }}</td>
+<td>{% if a.reasons %}{% for r in a.reasons %}{{ r }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}<span class="muted">Nothing needs attention.</span>{% endif %}</td></tr>{% endfor %}</table>
+<p class="muted">The worst thing in each area decides its colour. {% if d.snapshot_at and d.snapshot_fresh %}The server, Telegram and content-provider figures below were measured {{ d.snapshot_at|cm_when }}.{% elif d.snapshot_at %}The server, Telegram and content-provider figures were last measured {{ d.snapshot_at|cm_when }}, which is too long ago to trust: check that the worker is running.{% else %}The server, Telegram and content-provider figures have not been measured yet: the worker takes the first measurement within five minutes of starting.{% endif %}</p></section>
+
+<section class="card"><h2>Groups locked right now</h2>
+{% if d.locks %}<div class="scroll"><table><tr><th>Group</th><th>Locked since (UTC)</th><th>For</th><th>State</th>{% if can_unlock %}<th></th>{% endif %}</tr>
+{% for l in d.locks %}<tr><td>{{ l.title }}</td><td>{{ l.since|cm_when }}</td><td>{{ l.minutes }} min</td><td><span class="rag {{ l.status }}"></span>{{ l.why }}</td>
+{% if can_unlock %}<td><form method="post" action="/admin/cm/classroom/unlock"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ l.chat_id }}"><button class="btn small">Unlock now</button></form></td>{% endif %}</tr>{% endfor %}</table></div>
+{% else %}<p><span class="rag green"></span>No group is locked.</p>{% endif %}</section>
+
+<section class="card"><h2>Live indicators</h2>
+<div class="scroll"><table><tr><th>Area</th><th>Indicator</th><th>Now</th></tr>
+{% for r in d.rows %}<tr><td>{% if loop.first or d.rows[loop.index0 - 1].group != r.group %}{{ r.group }}{% endif %}</td><td>{{ r.name }}</td><td><span class="rag {{ r.status }}"></span>{{ r.value }}</td></tr>{% endfor %}</table></div></section>
+
+<section class="card"><h2>Upcoming schedule: the next 24 hours</h2>
+<p>{% if d.worst24 == 'ready' %}<span class="rag green"></span>Everything planned for the next 24 hours looks ready.{% elif d.worst24 == 'at_risk' %}<span class="rag amber"></span>Something planned for the next 24 hours is at risk.{% else %}<span class="rag red"></span>Something planned for the next 24 hours will not run as things are.{% endif %}</p>
+<div class="scroll"><table><tr><th>When (UTC)</th><th>Chat</th><th>Activity</th><th>Status</th><th>Reason</th></tr>
+{% for i in d.next24 %}<tr><td>{{ i.when|cm_when }}</td><td>{{ i.chat }}</td><td>{{ i.label }}</td><td><span class="rag {{ 'green' if i.status == 'ready' else ('amber' if i.status == 'at_risk' else 'red') }}"></span>{{ i.status.replace('_', ' ') }}</td><td>{{ i.reason }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">Nothing is scheduled in the next 24 hours.</td></tr>{% endfor %}</table></div></section>
+
+<section class="card"><h2>The next 7 days</h2>
+<div class="scroll"><table><tr><th>When (UTC)</th><th>Chat</th><th>Activity</th><th>Status</th><th>Reason</th></tr>
+{% for i in d.week if i.status != 'ready' %}<tr><td>{{ i.when|cm_when }}</td><td>{{ i.chat }}</td><td>{{ i.label }}</td><td><span class="rag {{ 'amber' if i.status == 'at_risk' else 'red' }}"></span>{{ i.status.replace('_', ' ') }}</td><td>{{ i.reason }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">All {{ d.week|length }} planned activities of the week look ready.</td></tr>{% endfor %}</table></div>
+<p class="muted">Only the activities that are at risk or blocked are listed. {{ d.week|length }} are planned in all.</p></section>
+
+<section class="card"><h2>What is being watched</h2>
+<div class="scroll"><table><tr><th>Alert type</th><th>The failure it stands for</th></tr>
+{% for k, v in catalogue.items() %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}</table></div></section>
+{% endblock %}

@@ -1,0 +1,6607 @@
+[
+ {
+  "headword": "big",
+  "level": 1,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Large in size or amount.",
+    "examples": [
+     "We live in a big house."
+    ]
+   }
+  ],
+  "synonyms": [
+   "large"
+  ],
+  "antonyms": [
+   "small"
+  ],
+  "related": [
+   "huge"
+  ],
+  "pronunciation": {
+   "ipa": "/bɪɡ/",
+   "syllables": "big"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "water",
+  "level": 1,
+  "topic": "Food and Drink",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The clear liquid that we drink.",
+    "examples": [
+     "Please drink more water today."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "drink"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈwɔːtə/",
+   "syllables": "wa-ter"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "friend",
+  "level": 1,
+  "topic": "Family and Friends",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A person you like and know well.",
+    "examples": [
+     "My friend helps me with homework."
+    ]
+   }
+  ],
+  "synonyms": [
+   "pal"
+  ],
+  "antonyms": [
+   "enemy"
+  ],
+  "related": [
+   "buddy"
+  ],
+  "pronunciation": {
+   "ipa": "/frend/",
+   "syllables": "friend"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "kitchen",
+  "level": 1,
+  "topic": "Home",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The room where food is cooked.",
+    "examples": [
+     "Mum is cooking in the kitchen."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "cook"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈkɪtʃɪn/",
+   "syllables": "kit-chen"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "happy",
+  "level": 1,
+  "topic": "Emotions and Feelings",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Feeling glad and pleased.",
+    "examples": [
+     "The children are happy today."
+    ]
+   }
+  ],
+  "synonyms": [
+   "glad"
+  ],
+  "antonyms": [
+   "sad"
+  ],
+  "related": [
+   "smile"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈhæpi/",
+   "syllables": "hap-py"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "borrow",
+  "level": 2,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To take something and give it back later.",
+    "examples": [
+     "Can I borrow your pen, please?"
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "lend"
+  ],
+  "related": [
+   "loan"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈbɒrəʊ/",
+   "syllables": "bor-row"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "journey",
+  "level": 2,
+  "topic": "Travel",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A trip from one place to another.",
+    "examples": [
+     "The journey to the city takes two hours."
+    ]
+   }
+  ],
+  "synonyms": [
+   "trip"
+  ],
+  "antonyms": [],
+  "related": [
+   "travel"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈdʒɜːni/",
+   "syllables": "jour-ney"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "enormous",
+  "level": 2,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Very, very big.",
+    "examples": [
+     "An enormous tree stood by the road."
+    ]
+   }
+  ],
+  "synonyms": [
+   "huge"
+  ],
+  "antonyms": [
+   "tiny"
+  ],
+  "related": [
+   "giant"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪˈnɔːməs/",
+   "syllables": "e-nor-mous"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "celebrate",
+  "level": 2,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To do something special on a happy day.",
+    "examples": [
+     "We celebrate her birthday every year."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "party"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈselɪbreɪt/",
+   "syllables": "cel-e-brate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "neighbor",
+  "level": 2,
+  "topic": "Family and Friends",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A person who lives close to you.",
+    "examples": [
+     "Our neighbor has a friendly dog."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "street"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈneɪbə/",
+   "syllables": "neigh-bor"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "hesitate",
+  "level": 3,
+  "topic": "Emotions and Feelings",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To pause because you are not sure what to do.",
+    "examples": [
+     "She did not hesitate to help her friend."
+    ]
+   }
+  ],
+  "synonyms": [
+   "pause"
+  ],
+  "antonyms": [
+   "rush"
+  ],
+  "related": [
+   "doubt"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈhezɪteɪt/",
+   "syllables": "hes-i-tate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "reluctant",
+  "level": 3,
+  "topic": "Emotions and Feelings",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Not wanting to do something.",
+    "examples": [
+     "He was reluctant to speak in public."
+    ]
+   }
+  ],
+  "synonyms": [
+   "unwilling"
+  ],
+  "antonyms": [
+   "eager"
+  ],
+  "related": [
+   "hesitate"
+  ],
+  "pronunciation": {
+   "ipa": "/rɪˈlʌktənt/",
+   "syllables": "re-luc-tant"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "relocate",
+  "level": 3,
+  "topic": "Work and Business",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To move to a new place, for example for work.",
+    "examples": [
+     "The firm will relocate to a bigger city."
+    ]
+   }
+  ],
+  "synonyms": [
+   "move"
+  ],
+  "antonyms": [
+   "stay"
+  ],
+  "related": [
+   "transfer"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌriːləʊˈkeɪt/",
+   "syllables": "re-lo-cate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "abundant",
+  "level": 3,
+  "topic": "Nature and Environment",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Existing in large amounts.",
+    "examples": [
+     "Fresh fruit is abundant in summer."
+    ]
+   }
+  ],
+  "synonyms": [
+   "plentiful"
+  ],
+  "antonyms": [
+   "scarce"
+  ],
+  "related": [
+   "plenty"
+  ],
+  "pronunciation": {
+   "ipa": "/əˈbʌndənt/",
+   "syllables": "a-bun-dant"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "negotiate",
+  "level": 3,
+  "topic": "Work and Business",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To talk with people to reach an agreement.",
+    "examples": [
+     "They will negotiate a fair price."
+    ]
+   }
+  ],
+  "synonyms": [
+   "bargain"
+  ],
+  "antonyms": [],
+  "related": [
+   "deal"
+  ],
+  "pronunciation": {
+   "ipa": "/nɪˈɡəʊʃieɪt/",
+   "syllables": "ne-go-ti-ate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "environmental",
+  "level": 3,
+  "topic": "Nature and Environment",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Relating to the natural world around us.",
+    "examples": [
+     "Plastic waste is a big environmental problem."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "nature"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪnˌvaɪrənˈmentl/",
+   "syllables": "en-vi-ron-men-tal"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "meticulous",
+  "level": 4,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Very careful about small details.",
+    "examples": [
+     "She keeps meticulous records of every sale."
+    ]
+   }
+  ],
+  "synonyms": [
+   "precise"
+  ],
+  "antonyms": [
+   "careless"
+  ],
+  "related": [
+   "thorough"
+  ],
+  "pronunciation": {
+   "ipa": "/məˈtɪkjələs/",
+   "syllables": "me-tic-u-lous"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "substantiate",
+  "level": 4,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To prove that something is true with evidence.",
+    "examples": [
+     "You must substantiate your claim with documents."
+    ]
+   }
+  ],
+  "synonyms": [
+   "prove"
+  ],
+  "antonyms": [
+   "disprove"
+  ],
+  "related": [
+   "evidence"
+  ],
+  "pronunciation": {
+   "ipa": "/səbˈstænʃieɪt/",
+   "syllables": "sub-stan-ti-ate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "unprecedented",
+  "level": 4,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Never done or known before.",
+    "examples": [
+     "The storm caused unprecedented damage to the town."
+    ]
+   }
+  ],
+  "synonyms": [
+   "unheard-of"
+  ],
+  "antonyms": [
+   "usual"
+  ],
+  "related": [
+   "novel"
+  ],
+  "pronunciation": {
+   "ipa": "/ʌnˈpresɪdentɪd/",
+   "syllables": "un-prec-e-dent-ed"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "interdependence",
+  "level": 4,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A situation in which people or things need each other.",
+    "examples": [
+     "Trade creates interdependence between countries."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "autonomy"
+  ],
+  "related": [
+   "reliance"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌɪntədɪˈpendəns/",
+   "syllables": "in-ter-de-pen-dence"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "conscientious",
+  "level": 4,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Careful to do your work well and properly.",
+    "examples": [
+     "A conscientious nurse checks every detail twice."
+    ]
+   }
+  ],
+  "synonyms": [
+   "diligent"
+  ],
+  "antonyms": [
+   "lazy"
+  ],
+  "related": [
+   "careful"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌkɒnʃiˈenʃəs/",
+   "syllables": "con-sci-en-tious"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "misrepresentation",
+  "level": 4,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A false or unfair description of something.",
+    "examples": [
+     "The contract was cancelled because of misrepresentation."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "deceit"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌmɪsreprɪzenˈteɪʃn/",
+   "syllables": "mis-rep-re-sen-ta-tion"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "ubiquitous",
+  "level": 5,
+  "topic": "Language and Literature",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Seeming to be present everywhere at the same time.",
+    "examples": [
+     "Smartphones have become ubiquitous in modern cities."
+    ]
+   }
+  ],
+  "synonyms": [
+   "omnipresent"
+  ],
+  "antonyms": [
+   "rare"
+  ],
+  "related": [
+   "pervasive"
+  ],
+  "pronunciation": {
+   "ipa": "/juːˈbɪkwɪtəs/",
+   "syllables": "u-biq-ui-tous"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "ephemeral",
+  "level": 5,
+  "topic": "Philosophy",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Lasting for only a very short time.",
+    "examples": [
+     "Fame in the digital age can be strikingly ephemeral."
+    ]
+   }
+  ],
+  "synonyms": [
+   "fleeting"
+  ],
+  "antonyms": [
+   "permanent"
+  ],
+  "related": [
+   "transient"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪˈfemərəl/",
+   "syllables": "e-phem-er-al"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "magnanimous",
+  "level": 5,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Generous and forgiving, especially toward a rival.",
+    "examples": [
+     "The champion was magnanimous in victory."
+    ]
+   }
+  ],
+  "synonyms": [
+   "generous"
+  ],
+  "antonyms": [
+   "petty"
+  ],
+  "related": [
+   "noble"
+  ],
+  "pronunciation": {
+   "ipa": "/mæɡˈnænɪməs/",
+   "syllables": "mag-nan-i-mous"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "incomprehensibility",
+  "level": 5,
+  "topic": "Language and Literature",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The quality of being impossible to understand.",
+    "examples": [
+     "The incomprehensibility of the legal document frustrated every reader."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "clarity"
+  ],
+  "related": [
+   "obscurity"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌɪnkɒmprɪˌhensəˈbɪləti/",
+   "syllables": "in-com-pre-hen-si-bil-i-ty"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "counterintuitively",
+  "level": 5,
+  "topic": "Philosophy",
+  "senses": [
+   {
+    "pos": "adverb",
+    "definition": "In a way that is the opposite of what you would expect.",
+    "examples": [
+     "Counterintuitively, the smaller team won the argument."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "paradoxically"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌkaʊntərɪnˈtjuːɪtɪvli/",
+   "syllables": "coun-ter-in-tu-i-tive-ly"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "uncharacteristically",
+  "level": 5,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adverb",
+    "definition": "In a way that is not typical of a person or thing.",
+    "examples": [
+     "She was uncharacteristically quiet during the whole meeting."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "atypically"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌʌnkærəktəˈrɪstɪkli/",
+   "syllables": "un-char-ac-ter-is-ti-cal-ly"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "otorhinolaryngology",
+  "level": 5,
+  "topic": "Medicine",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The branch of medicine dealing with the ear, nose and throat.",
+    "examples": [
+     "She trained in otorhinolaryngology before opening her own clinic."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "surgeon"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌəʊtəʊˌraɪnəʊˌlærɪŋˈɡɒlədʒi/",
+   "syllables": "o-to-rhi-no-lar-yn-gol-o-gy"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "psychopharmacological",
+  "level": 5,
+  "topic": "Medicine",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Relating to the effects of drugs on the mind and behaviour.",
+    "examples": [
+     "The team published a psychopharmacological study of anxiety treatments."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "drug"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌsaɪkəʊˌfɑːməkəˈlɒdʒɪkl/",
+   "syllables": "psy-cho-phar-ma-co-log-i-cal"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "electroencephalography",
+  "level": 5,
+  "topic": "Medicine",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A method of recording the electrical activity of the brain.",
+    "examples": [
+     "Doctors used electroencephalography to study her sleep."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "brain"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪˌlektrəʊenˌsefəˈlɒɡrəfi/",
+   "syllables": "e-lec-tro-en-ceph-a-log-ra-phy"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": "Often shortened to EEG."
+ },
+ {
+  "headword": "antidisestablishmentarianism",
+  "level": 5,
+  "topic": "Politics and Government",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Opposition to removing the official status of an established church.",
+    "examples": [
+     "Students often cite antidisestablishmentarianism as a famously long English word."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "church"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌæntidɪsɪˌstæblɪʃmənˈteəriənɪzəm/",
+   "syllables": "an-ti-dis-es-tab-lish-men-tar-i-an-ism"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": "Mostly used as an example of a very long word."
+ },
+ {
+  "headword": "hippopotomonstrosesquipedalian",
+  "level": 5,
+  "topic": "Language and Literature",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Related to very long words.",
+    "examples": [
+     "The professor made a hippopotomonstrosesquipedalian joke about dictionaries."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "wordy"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌhɪpəˌpɒtəˌmɒnstrəˌseskwɪpɪˈdeɪliən/",
+   "syllables": "hip-po-pot-o-mon-stro-ses-qui-pe-da-li-an"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": "A humorous, rarely used word."
+ },
+ {
+  "headword": "dichlorodiphenyltrichloroethane",
+  "level": 5,
+  "topic": "Science",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The full chemical name of the insecticide known as DDT.",
+    "examples": [
+     "Dichlorodiphenyltrichloroethane was widely sprayed before it was banned in many countries."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "insecticide"
+  ],
+  "pronunciation": {
+   "ipa": "/daɪˌklɔːrəʊdaɪˌfenɪltraɪˌklɔːrəʊˈeθeɪn/",
+   "syllables": "di-chlo-ro-di-phen-yl-tri-chlo-ro-eth-ane"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": "Almost always written and spoken as DDT."
+ },
+ {
+  "headword": "cat",
+  "level": 1,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A small animal that people keep at home.",
+    "examples": [
+     "The cat sleeps on my bed."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "dog",
+   "pet"
+  ],
+  "pronunciation": {
+   "ipa": "/kæt/",
+   "syllables": "cat"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "dog",
+  "level": 1,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "An animal that people keep as a pet. It can bark.",
+    "examples": [
+     "My dog likes to run in the park."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "cat",
+   "pet"
+  ],
+  "pronunciation": {
+   "ipa": "/dɒɡ/",
+   "syllables": "dog"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "book",
+  "level": 1,
+  "topic": "Education",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Pages with words that you read.",
+    "examples": [
+     "I read a book every week."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "read",
+   "page"
+  ],
+  "pronunciation": {
+   "ipa": "/bʊk/",
+   "syllables": "book"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "school",
+  "level": 1,
+  "topic": "Education",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A place where children learn.",
+    "examples": [
+     "We go to school by bus."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "teacher",
+   "class"
+  ],
+  "pronunciation": {
+   "ipa": "/skuːl/",
+   "syllables": "school"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "mother",
+  "level": 1,
+  "topic": "Family and Friends",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A woman who has a child.",
+    "examples": [
+     "My mother cooks very well."
+    ]
+   }
+  ],
+  "synonyms": [
+   "mum"
+  ],
+  "antonyms": [],
+  "related": [
+   "father"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈmʌðə/",
+   "syllables": "moth-er"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "father",
+  "level": 1,
+  "topic": "Family and Friends",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A man who has a child.",
+    "examples": [
+     "My father drives a bus."
+    ]
+   }
+  ],
+  "synonyms": [
+   "dad"
+  ],
+  "antonyms": [],
+  "related": [
+   "mother"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈfɑːðə/",
+   "syllables": "fa-ther"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "sister",
+  "level": 1,
+  "topic": "Family and Friends",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A girl who has the same parents as you.",
+    "examples": [
+     "My sister is ten years old."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "brother"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈsɪstə/",
+   "syllables": "sis-ter"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "brother",
+  "level": 1,
+  "topic": "Family and Friends",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A boy who has the same parents as you.",
+    "examples": [
+     "My brother plays football."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "sister"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈbrʌðə/",
+   "syllables": "broth-er"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "house",
+  "level": 1,
+  "topic": "Home",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A building where people live.",
+    "examples": [
+     "They bought a new house."
+    ]
+   }
+  ],
+  "synonyms": [
+   "home"
+  ],
+  "antonyms": [],
+  "related": [
+   "room"
+  ],
+  "pronunciation": {
+   "ipa": "/haʊs/",
+   "syllables": "house"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "table",
+  "level": 1,
+  "topic": "Home",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A flat top on legs. You put things on it.",
+    "examples": [
+     "Put the plate on the table."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "chair"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈteɪbl/",
+   "syllables": "ta-ble"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "chair",
+  "level": 1,
+  "topic": "Home",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A seat for one person.",
+    "examples": [
+     "Please sit on this chair."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "table"
+  ],
+  "pronunciation": {
+   "ipa": "/tʃeə/",
+   "syllables": "chair"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "bread",
+  "level": 1,
+  "topic": "Food and Drink",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Food made from flour. You bake it.",
+    "examples": [
+     "I eat bread in the morning."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "rice"
+  ],
+  "pronunciation": {
+   "ipa": "/bred/",
+   "syllables": "bread"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "rice",
+  "level": 1,
+  "topic": "Food and Drink",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Small white grains that you cook and eat.",
+    "examples": [
+     "We eat rice with beans."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "bread"
+  ],
+  "pronunciation": {
+   "ipa": "/raɪs/",
+   "syllables": "rice"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "milk",
+  "level": 1,
+  "topic": "Food and Drink",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A white drink that comes from cows.",
+    "examples": [
+     "The baby drinks milk."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "drink"
+  ],
+  "pronunciation": {
+   "ipa": "/mɪlk/",
+   "syllables": "milk"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "apple",
+  "level": 1,
+  "topic": "Food and Drink",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A round fruit that is red or green.",
+    "examples": [
+     "She ate a red apple."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "fruit"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈæpl/",
+   "syllables": "ap-ple"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "green",
+  "level": 1,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Having the colour of grass.",
+    "examples": [
+     "The leaves are green."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "colour"
+  ],
+  "pronunciation": {
+   "ipa": "/ɡriːn/",
+   "syllables": "green"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "run",
+  "level": 1,
+  "topic": "Sports and Leisure",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To move fast on your feet.",
+    "examples": [
+     "I run to school every day."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "stop"
+  ],
+  "related": [
+   "fast"
+  ],
+  "pronunciation": {
+   "ipa": "/rʌn/",
+   "syllables": "run"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "walk",
+  "level": 1,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To move on your feet at a slow speed.",
+    "examples": [
+     "We walk to the market."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "run"
+  ],
+  "pronunciation": {
+   "ipa": "/wɔːk/",
+   "syllables": "walk"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "eat",
+  "level": 1,
+  "topic": "Food and Drink",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To put food in your mouth and swallow it.",
+    "examples": [
+     "We eat lunch at noon."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "food"
+  ],
+  "pronunciation": {
+   "ipa": "/iːt/",
+   "syllables": "eat"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "drink",
+  "level": 1,
+  "topic": "Food and Drink",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To take a liquid into your mouth.",
+    "examples": [
+     "Please drink some water."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "water"
+  ],
+  "pronunciation": {
+   "ipa": "/drɪŋk/",
+   "syllables": "drink"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "sleep",
+  "level": 1,
+  "topic": "Health and Body",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To rest with your eyes closed at night.",
+    "examples": [
+     "The baby will sleep soon."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "wake"
+  ],
+  "related": [
+   "bed"
+  ],
+  "pronunciation": {
+   "ipa": "/sliːp/",
+   "syllables": "sleep"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "write",
+  "level": 1,
+  "topic": "Education",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To put words on paper.",
+    "examples": [
+     "Write your name here."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "read"
+  ],
+  "related": [
+   "pen"
+  ],
+  "pronunciation": {
+   "ipa": "/raɪt/",
+   "syllables": "write"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "play",
+  "level": 1,
+  "topic": "Sports and Leisure",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To have fun with a game or toys.",
+    "examples": [
+     "The children play in the yard."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "work"
+  ],
+  "related": [
+   "game"
+  ],
+  "pronunciation": {
+   "ipa": "/pleɪ/",
+   "syllables": "play"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "sun",
+  "level": 1,
+  "topic": "Weather",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The bright star that gives us light and heat.",
+    "examples": [
+     "The sun is hot today."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "moon"
+  ],
+  "related": [
+   "light"
+  ],
+  "pronunciation": {
+   "ipa": "/sʌn/",
+   "syllables": "sun"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "rain",
+  "level": 1,
+  "topic": "Weather",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Water that falls from the sky.",
+    "examples": [
+     "The rain stopped at noon."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "cloud"
+  ],
+  "pronunciation": {
+   "ipa": "/reɪn/",
+   "syllables": "rain"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "tree",
+  "level": 1,
+  "topic": "Nature and Environment",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A tall plant with a thick trunk and branches.",
+    "examples": [
+     "We sat under a big tree."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "leaf"
+  ],
+  "pronunciation": {
+   "ipa": "/triː/",
+   "syllables": "tree"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "car",
+  "level": 1,
+  "topic": "Travel",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A vehicle with four wheels.",
+    "examples": [
+     "Dad drives a red car."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "bus"
+  ],
+  "pronunciation": {
+   "ipa": "/kɑː/",
+   "syllables": "car"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "bus",
+  "level": 1,
+  "topic": "Travel",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A big vehicle that carries many people.",
+    "examples": [
+     "The bus is late."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "car"
+  ],
+  "pronunciation": {
+   "ipa": "/bʌs/",
+   "syllables": "bus"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "hand",
+  "level": 1,
+  "topic": "Health and Body",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The part at the end of your arm.",
+    "examples": [
+     "Give me your hand."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "finger"
+  ],
+  "pronunciation": {
+   "ipa": "/hænd/",
+   "syllables": "hand"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "night",
+  "level": 1,
+  "topic": "Time and Number",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The time when it is dark.",
+    "examples": [
+     "The stars shine at night."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "day"
+  ],
+  "related": [
+   "dark"
+  ],
+  "pronunciation": {
+   "ipa": "/naɪt/",
+   "syllables": "night"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "hot",
+  "level": 1,
+  "topic": "Weather",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Very warm.",
+    "examples": [
+     "The soup is hot."
+    ]
+   }
+  ],
+  "synonyms": [
+   "warm"
+  ],
+  "antonyms": [
+   "cold"
+  ],
+  "related": [
+   "sun"
+  ],
+  "pronunciation": {
+   "ipa": "/hɒt/",
+   "syllables": "hot"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "cold",
+  "level": 1,
+  "topic": "Weather",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Not warm.",
+    "examples": [
+     "The water is cold."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "hot"
+  ],
+  "related": [
+   "ice"
+  ],
+  "pronunciation": {
+   "ipa": "/kəʊld/",
+   "syllables": "cold"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "open",
+  "level": 1,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To make a door or box not shut.",
+    "examples": [
+     "Please open the window."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "close"
+  ],
+  "related": [
+   "door"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈəʊpən/",
+   "syllables": "o-pen"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "new",
+  "level": 1,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Made or bought not long ago.",
+    "examples": [
+     "I have a new bag."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "old"
+  ],
+  "related": [
+   "fresh"
+  ],
+  "pronunciation": {
+   "ipa": "/njuː/",
+   "syllables": "new"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "old",
+  "level": 1,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Having lived or existed for a long time.",
+    "examples": [
+     "My grandma is old."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "new",
+   "young"
+  ],
+  "related": [
+   "age"
+  ],
+  "pronunciation": {
+   "ipa": "/əʊld/",
+   "syllables": "old"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "fast",
+  "level": 1,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Moving at high speed.",
+    "examples": [
+     "A fast car passed us."
+    ]
+   }
+  ],
+  "synonyms": [
+   "quick"
+  ],
+  "antonyms": [
+   "slow"
+  ],
+  "related": [
+   "run"
+  ],
+  "pronunciation": {
+   "ipa": "/fɑːst/",
+   "syllables": "fast"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "sing",
+  "level": 1,
+  "topic": "Arts and Culture",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To make music with your voice.",
+    "examples": [
+     "She likes to sing."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "song"
+  ],
+  "pronunciation": {
+   "ipa": "/sɪŋ/",
+   "syllables": "sing"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "fish",
+  "level": 1,
+  "topic": "Nature and Environment",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "An animal that lives and swims in water.",
+    "examples": [
+     "We caught a fish."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "water"
+  ],
+  "pronunciation": {
+   "ipa": "/fɪʃ/",
+   "syllables": "fish"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "money",
+  "level": 1,
+  "topic": "Money and Economics",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Coins and notes that you use to buy things.",
+    "examples": [
+     "I have no money."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "buy"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈmʌni/",
+   "syllables": "mon-ey"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "music",
+  "level": 1,
+  "topic": "Arts and Culture",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Sounds that people sing or play.",
+    "examples": [
+     "We dance to the music."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "sing",
+   "song"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈmjuːzɪk/",
+   "syllables": "mu-sic"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "market",
+  "level": 2,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A place where people buy and sell food and goods.",
+    "examples": [
+     "My aunt sells fish at the market."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "shop"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈmɑːkɪt/",
+   "syllables": "mar-ket"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "village",
+  "level": 2,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A very small town in the country.",
+    "examples": [
+     "Their village has one school."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "city"
+  ],
+  "related": [
+   "town"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈvɪlɪdʒ/",
+   "syllables": "vil-lage"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "hospital",
+  "level": 2,
+  "topic": "Health and Body",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A place where sick people get care from doctors.",
+    "examples": [
+     "He stayed in hospital for two days."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "doctor",
+   "nurse"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈhɒspɪtl/",
+   "syllables": "hos-pi-tal"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "doctor",
+  "level": 2,
+  "topic": "Health and Body",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A person whose job is to help sick people.",
+    "examples": [
+     "The doctor gave her some medicine."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "nurse"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈdɒktə/",
+   "syllables": "doc-tor"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "farmer",
+  "level": 2,
+  "topic": "Work and Business",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A person who grows crops or keeps animals.",
+    "examples": [
+     "The farmer plants maize in May."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "farm"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈfɑːmə/",
+   "syllables": "far-mer"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "driver",
+  "level": 2,
+  "topic": "Work and Business",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A person who drives a car or bus.",
+    "examples": [
+     "The driver stopped at the corner."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "bus"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈdraɪvə/",
+   "syllables": "driv-er"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "holiday",
+  "level": 2,
+  "topic": "Travel",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A time when you do not work or go to school.",
+    "examples": [
+     "We spent our holiday at the beach."
+    ]
+   }
+  ],
+  "synonyms": [
+   "vacation"
+  ],
+  "antonyms": [],
+  "related": [
+   "trip"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈhɒlədeɪ/",
+   "syllables": "hol-i-day"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "weather",
+  "level": 2,
+  "topic": "Weather",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "How hot, cold, wet or sunny it is outside.",
+    "examples": [
+     "The weather is lovely today."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "rain"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈweðə/",
+   "syllables": "weath-er"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "winter",
+  "level": 2,
+  "topic": "Weather",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The coldest time of the year.",
+    "examples": [
+     "Snow falls here every winter."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "summer"
+  ],
+  "related": [
+   "season"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈwɪntə/",
+   "syllables": "win-ter"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "summer",
+  "level": 2,
+  "topic": "Weather",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The warmest time of the year.",
+    "examples": [
+     "We swim in the sea in summer."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "winter"
+  ],
+  "related": [
+   "season"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈsʌmə/",
+   "syllables": "sum-mer"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "window",
+  "level": 2,
+  "topic": "Home",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "An opening in a wall that lets in light.",
+    "examples": [
+     "Please close the window."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "door"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈwɪndəʊ/",
+   "syllables": "win-dow"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "garden",
+  "level": 2,
+  "topic": "Home",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A piece of land where people grow flowers or food.",
+    "examples": [
+     "She waters the garden each evening."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "flower"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈɡɑːdn/",
+   "syllables": "gar-den"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "bridge",
+  "level": 2,
+  "topic": "Travel",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A structure that lets people cross a river.",
+    "examples": [
+     "We walked across the old bridge."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "river"
+  ],
+  "pronunciation": {
+   "ipa": "/brɪdʒ/",
+   "syllables": "bridge"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "ticket",
+  "level": 2,
+  "topic": "Travel",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A piece of paper that lets you travel or enter a place.",
+    "examples": [
+     "I bought a ticket for the train."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "train"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈtɪkɪt/",
+   "syllables": "tick-et"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "travel",
+  "level": 2,
+  "topic": "Travel",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To go from one place to another.",
+    "examples": [
+     "They travel to Lagos by bus."
+    ]
+   }
+  ],
+  "synonyms": [
+   "journey"
+  ],
+  "antonyms": [],
+  "related": [
+   "trip"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈtrævl/",
+   "syllables": "trav-el"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "airport",
+  "level": 2,
+  "topic": "Travel",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A place where planes arrive and leave.",
+    "examples": [
+     "Our flight leaves from the airport at noon."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "plane"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈeəpɔːt/",
+   "syllables": "air-port"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "question",
+  "level": 2,
+  "topic": "Communication",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Something you ask when you want to know.",
+    "examples": [
+     "May I ask you a question?"
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "answer"
+  ],
+  "related": [
+   "ask"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈkwestʃən/",
+   "syllables": "ques-tion"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "answer",
+  "level": 2,
+  "topic": "Communication",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "What you say when someone asks a question.",
+    "examples": [
+     "Her answer was very clear."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "question"
+  ],
+  "related": [
+   "reply"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈɑːnsə/",
+   "syllables": "an-swer"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "difficult",
+  "level": 2,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Not easy to do or understand.",
+    "examples": [
+     "The test was difficult."
+    ]
+   }
+  ],
+  "synonyms": [
+   "hard"
+  ],
+  "antonyms": [
+   "easy"
+  ],
+  "related": [
+   "problem"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈdɪfɪkəlt/",
+   "syllables": "dif-fi-cult"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "important",
+  "level": 2,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Having great value or meaning.",
+    "examples": [
+     "Sleep is important for health."
+    ]
+   }
+  ],
+  "synonyms": [
+   "vital"
+  ],
+  "antonyms": [
+   "minor"
+  ],
+  "related": [
+   "need"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪmˈpɔːtənt/",
+   "syllables": "im-por-tant"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "expensive",
+  "level": 2,
+  "topic": "Money and Economics",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Costing a lot of money.",
+    "examples": [
+     "That watch is too expensive for me."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "cheap"
+  ],
+  "related": [
+   "price"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪkˈspensɪv/",
+   "syllables": "ex-pen-sive"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "cheap",
+  "level": 2,
+  "topic": "Money and Economics",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Not costing much money.",
+    "examples": [
+     "Tomatoes are cheap this week."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "expensive"
+  ],
+  "related": [
+   "price"
+  ],
+  "pronunciation": {
+   "ipa": "/tʃiːp/",
+   "syllables": "cheap"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "early",
+  "level": 2,
+  "topic": "Time and Number",
+  "senses": [
+   {
+    "pos": "adverb",
+    "definition": "Before the usual or expected time.",
+    "examples": [
+     "She arrived early for class."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "late"
+  ],
+  "related": [
+   "soon"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈɜːli/",
+   "syllables": "ear-ly"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "quiet",
+  "level": 2,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Making very little noise.",
+    "examples": [
+     "The library is quiet."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "noisy"
+  ],
+  "related": [
+   "calm"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈkwaɪət/",
+   "syllables": "qui-et"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "noisy",
+  "level": 2,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Making a lot of loud sound.",
+    "examples": [
+     "The market is noisy at noon."
+    ]
+   }
+  ],
+  "synonyms": [
+   "loud"
+  ],
+  "antonyms": [
+   "quiet"
+  ],
+  "related": [
+   "sound"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈnɔɪzi/",
+   "syllables": "noi-sy"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "lonely",
+  "level": 2,
+  "topic": "Emotions and Feelings",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Sad because you have no friends near you.",
+    "examples": [
+     "He felt lonely in the new town."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "alone"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈləʊnli/",
+   "syllables": "lone-ly"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "polite",
+  "level": 2,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Having good manners and respect for others.",
+    "examples": [
+     "A polite boy says thank you."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "rude"
+  ],
+  "related": [
+   "manners"
+  ],
+  "pronunciation": {
+   "ipa": "/pəˈlaɪt/",
+   "syllables": "po-lite"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "brave",
+  "level": 2,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Not afraid of danger or pain.",
+    "examples": [
+     "The brave girl saved her brother."
+    ]
+   }
+  ],
+  "synonyms": [
+   "bold"
+  ],
+  "antonyms": [
+   "afraid"
+  ],
+  "related": [
+   "hero"
+  ],
+  "pronunciation": {
+   "ipa": "/breɪv/",
+   "syllables": "brave"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "honest",
+  "level": 2,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Always telling the truth.",
+    "examples": [
+     "An honest person does not steal."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "dishonest"
+  ],
+  "related": [
+   "truth"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈɒnɪst/",
+   "syllables": "hon-est"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "clever",
+  "level": 2,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Quick to learn and understand things.",
+    "examples": [
+     "She is a clever student."
+    ]
+   }
+  ],
+  "synonyms": [
+   "smart"
+  ],
+  "antonyms": [
+   "foolish"
+  ],
+  "related": [
+   "wise"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈklevə/",
+   "syllables": "clev-er"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "fresh",
+  "level": 2,
+  "topic": "Food and Drink",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Just made or picked; not old.",
+    "examples": [
+     "We bought fresh fish today."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "stale"
+  ],
+  "related": [
+   "new"
+  ],
+  "pronunciation": {
+   "ipa": "/freʃ/",
+   "syllables": "fresh"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "empty",
+  "level": 2,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Having nothing inside.",
+    "examples": [
+     "The box is empty."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "full"
+  ],
+  "related": [
+   "hollow"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈempti/",
+   "syllables": "emp-ty"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "stranger",
+  "level": 2,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A person you do not know.",
+    "examples": [
+     "A stranger asked us for help."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "friend"
+  ],
+  "related": [
+   "guest"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈstreɪndʒə/",
+   "syllables": "stran-ger"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "visit",
+  "level": 2,
+  "topic": "Family and Friends",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To go and spend time with a person or place.",
+    "examples": [
+     "We visit our uncle every Sunday."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "guest"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈvɪzɪt/",
+   "syllables": "vis-it"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "invite",
+  "level": 2,
+  "topic": "Family and Friends",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To ask someone to come to an event.",
+    "examples": [
+     "She will invite us to her party."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "guest"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪnˈvaɪt/",
+   "syllables": "in-vite"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "repair",
+  "level": 2,
+  "topic": "Home",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To fix something that is broken.",
+    "examples": [
+     "He can repair my bike."
+    ]
+   }
+  ],
+  "synonyms": [
+   "fix"
+  ],
+  "antonyms": [
+   "break"
+  ],
+  "related": [
+   "mend"
+  ],
+  "pronunciation": {
+   "ipa": "/rɪˈpeə/",
+   "syllables": "re-pair"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "arrive",
+  "level": 2,
+  "topic": "Travel",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To reach a place after a trip.",
+    "examples": [
+     "The bus will arrive at six."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "leave"
+  ],
+  "related": [
+   "reach"
+  ],
+  "pronunciation": {
+   "ipa": "/əˈraɪv/",
+   "syllables": "ar-rive"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "promise",
+  "level": 2,
+  "topic": "Communication",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To say that you will surely do something.",
+    "examples": [
+     "I promise to call you tonight."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "trust"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈprɒmɪs/",
+   "syllables": "prom-ise"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "forget",
+  "level": 2,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To not remember something.",
+    "examples": [
+     "Do not forget your bag."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "remember"
+  ],
+  "related": [
+   "memory"
+  ],
+  "pronunciation": {
+   "ipa": "/fəˈɡet/",
+   "syllables": "for-get"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "decide",
+  "level": 2,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To choose after you think about it.",
+    "examples": [
+     "We must decide by Friday."
+    ]
+   }
+  ],
+  "synonyms": [
+   "choose"
+  ],
+  "antonyms": [],
+  "related": [
+   "choice"
+  ],
+  "pronunciation": {
+   "ipa": "/dɪˈsaɪd/",
+   "syllables": "de-cide"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "accurate",
+  "level": 3,
+  "topic": "Science",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Correct and exact in every detail.",
+    "examples": [
+     "The report gave an accurate account of the accident."
+    ]
+   }
+  ],
+  "synonyms": [
+   "precise"
+  ],
+  "antonyms": [
+   "wrong"
+  ],
+  "related": [
+   "exact"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈækjərət/",
+   "syllables": "ac-cu-rate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "adequate",
+  "level": 3,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Good enough, or enough in amount, for a purpose.",
+    "examples": [
+     "The room was small but adequate for two people."
+    ]
+   }
+  ],
+  "synonyms": [
+   "enough"
+  ],
+  "antonyms": [
+   "inadequate"
+  ],
+  "related": [
+   "sufficient"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈædɪkwət/",
+   "syllables": "ad-e-quate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "advantage",
+  "level": 3,
+  "topic": "Work and Business",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Something that puts you in a better position than others.",
+    "examples": [
+     "Speaking two languages is a real advantage in this job."
+    ]
+   }
+  ],
+  "synonyms": [
+   "benefit"
+  ],
+  "antonyms": [
+   "drawback"
+  ],
+  "related": [
+   "edge"
+  ],
+  "pronunciation": {
+   "ipa": "/ədˈvɑːntɪdʒ/",
+   "syllables": "ad-van-tage"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "ambition",
+  "level": 3,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A strong wish to achieve success or reach a goal.",
+    "examples": [
+     "Her ambition is to become a famous surgeon."
+    ]
+   }
+  ],
+  "synonyms": [
+   "aspiration"
+  ],
+  "antonyms": [],
+  "related": [
+   "goal"
+  ],
+  "pronunciation": {
+   "ipa": "/æmˈbɪʃn/",
+   "syllables": "am-bi-tion"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "anxious",
+  "level": 3,
+  "topic": "Emotions and Feelings",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Worried and nervous about what might happen.",
+    "examples": [
+     "He felt anxious before the final exam."
+    ]
+   }
+  ],
+  "synonyms": [
+   "nervous"
+  ],
+  "antonyms": [
+   "calm"
+  ],
+  "related": [
+   "worry"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈæŋkʃəs/",
+   "syllables": "anx-ious"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "appreciate",
+  "level": 3,
+  "topic": "Emotions and Feelings",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To value something or be grateful for it.",
+    "examples": [
+     "I really appreciate your help with the project."
+    ]
+   }
+  ],
+  "synonyms": [
+   "value"
+  ],
+  "antonyms": [
+   "ignore"
+  ],
+  "related": [
+   "thankful"
+  ],
+  "pronunciation": {
+   "ipa": "/əˈpriːʃieɪt/",
+   "syllables": "ap-pre-ci-ate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "approach",
+  "level": 3,
+  "topic": "Work and Business",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A way of dealing with a problem or task.",
+    "examples": [
+     "The school uses a new approach to teaching maths."
+    ]
+   }
+  ],
+  "synonyms": [
+   "method"
+  ],
+  "antonyms": [],
+  "related": [
+   "strategy"
+  ],
+  "pronunciation": {
+   "ipa": "/əˈprəʊtʃ/",
+   "syllables": "ap-proach"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "available",
+  "level": 3,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Able to be used, bought or reached.",
+    "examples": [
+     "Tickets are available at the main gate."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "unavailable"
+  ],
+  "related": [
+   "ready"
+  ],
+  "pronunciation": {
+   "ipa": "/əˈveɪləbl/",
+   "syllables": "a-vail-a-ble"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "benefit",
+  "level": 3,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A helpful or good result of something.",
+    "examples": [
+     "Regular exercise has many benefits for health."
+    ]
+   }
+  ],
+  "synonyms": [
+   "advantage"
+  ],
+  "antonyms": [
+   "harm"
+  ],
+  "related": [
+   "gain"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈbenɪfɪt/",
+   "syllables": "ben-e-fit"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "challenge",
+  "level": 3,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Something difficult that tests your ability.",
+    "examples": [
+     "Learning a new language is a big challenge."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "difficulty"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈtʃælɪndʒ/",
+   "syllables": "chal-lenge"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "community",
+  "level": 3,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A group of people who live in the same area.",
+    "examples": [
+     "The whole community came to help after the flood."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "neighbourhood"
+  ],
+  "pronunciation": {
+   "ipa": "/kəˈmjuːnəti/",
+   "syllables": "com-mu-ni-ty"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "compare",
+  "level": 3,
+  "topic": "Communication",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To look at things to see how they are alike or different.",
+    "examples": [
+     "Let us compare the prices in both shops."
+    ]
+   }
+  ],
+  "synonyms": [
+   "contrast"
+  ],
+  "antonyms": [],
+  "related": [
+   "measure"
+  ],
+  "pronunciation": {
+   "ipa": "/kəmˈpeə/",
+   "syllables": "com-pare"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "confident",
+  "level": 3,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Sure of your own ability or of a good result.",
+    "examples": [
+     "She felt confident about the interview."
+    ]
+   }
+  ],
+  "synonyms": [
+   "assured"
+  ],
+  "antonyms": [
+   "insecure"
+  ],
+  "related": [
+   "certain"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈkɒnfɪdənt/",
+   "syllables": "con-fi-dent"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "consequence",
+  "level": 3,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A result or effect of an action.",
+    "examples": [
+     "Missing the bus had a serious consequence for her day."
+    ]
+   }
+  ],
+  "synonyms": [
+   "result"
+  ],
+  "antonyms": [
+   "cause"
+  ],
+  "related": [
+   "outcome"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈkɒnsɪkwəns/",
+   "syllables": "con-se-quence"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "convenient",
+  "level": 3,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Easy to use or suitable for your needs.",
+    "examples": [
+     "The shop is convenient because it is near my home."
+    ]
+   }
+  ],
+  "synonyms": [
+   "handy"
+  ],
+  "antonyms": [
+   "awkward"
+  ],
+  "related": [
+   "practical"
+  ],
+  "pronunciation": {
+   "ipa": "/kənˈviːniənt/",
+   "syllables": "con-ve-nient"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "criticize",
+  "level": 3,
+  "topic": "Communication",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To say what you think is wrong with someone or something.",
+    "examples": [
+     "Teachers should not criticize pupils in front of others."
+    ]
+   }
+  ],
+  "synonyms": [
+   "condemn"
+  ],
+  "antonyms": [
+   "praise"
+  ],
+  "related": [
+   "blame"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈkrɪtɪsaɪz/",
+   "syllables": "crit-i-cize"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "decrease",
+  "level": 3,
+  "topic": "Time and Number",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To become smaller in size or number.",
+    "examples": [
+     "The number of visitors will decrease in winter."
+    ]
+   }
+  ],
+  "synonyms": [
+   "reduce"
+  ],
+  "antonyms": [
+   "increase"
+  ],
+  "related": [
+   "fall"
+  ],
+  "pronunciation": {
+   "ipa": "/dɪˈkriːs/",
+   "syllables": "de-crease"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "demand",
+  "level": 3,
+  "topic": "Money and Economics",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The need or wish of people to buy a product.",
+    "examples": [
+     "There is strong demand for fresh vegetables."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "supply"
+  ],
+  "related": [
+   "request"
+  ],
+  "pronunciation": {
+   "ipa": "/dɪˈmɑːnd/",
+   "syllables": "de-mand"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "develop",
+  "level": 3,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To grow or change into a more advanced form.",
+    "examples": [
+     "Children develop quickly in their first years."
+    ]
+   }
+  ],
+  "synonyms": [
+   "grow"
+  ],
+  "antonyms": [],
+  "related": [
+   "progress"
+  ],
+  "pronunciation": {
+   "ipa": "/dɪˈveləp/",
+   "syllables": "de-vel-op"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "economy",
+  "level": 3,
+  "topic": "Money and Economics",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The system of money, trade and jobs in a country.",
+    "examples": [
+     "The economy grew strongly last year."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "trade"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪˈkɒnəmi/",
+   "syllables": "e-con-o-my"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "encourage",
+  "level": 3,
+  "topic": "Communication",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To give someone confidence or hope to do something.",
+    "examples": [
+     "Her parents encourage her to study hard."
+    ]
+   }
+  ],
+  "synonyms": [
+   "support"
+  ],
+  "antonyms": [
+   "discourage"
+  ],
+  "related": [
+   "inspire"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪnˈkʌrɪdʒ/",
+   "syllables": "en-cour-age"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "evidence",
+  "level": 3,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Facts or signs that show something is true.",
+    "examples": [
+     "The police found evidence at the scene."
+    ]
+   }
+  ],
+  "synonyms": [
+   "proof"
+  ],
+  "antonyms": [],
+  "related": [
+   "clue"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈevɪdəns/",
+   "syllables": "ev-i-dence"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "expand",
+  "level": 3,
+  "topic": "Work and Business",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To become larger or make something larger.",
+    "examples": [
+     "The company plans to expand into new markets."
+    ]
+   }
+  ],
+  "synonyms": [
+   "grow"
+  ],
+  "antonyms": [
+   "shrink"
+  ],
+  "related": [
+   "extend"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪkˈspænd/",
+   "syllables": "ex-pand"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "experience",
+  "level": 3,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Knowledge or skill that you get from doing something.",
+    "examples": [
+     "She has ten years of teaching experience."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "skill"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪkˈspɪəriəns/",
+   "syllables": "ex-pe-ri-ence"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "fortunate",
+  "level": 3,
+  "topic": "Emotions and Feelings",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Having good luck.",
+    "examples": [
+     "We were fortunate to find a seat on the bus."
+    ]
+   }
+  ],
+  "synonyms": [
+   "lucky"
+  ],
+  "antonyms": [
+   "unlucky"
+  ],
+  "related": [
+   "blessed"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈfɔːtʃənət/",
+   "syllables": "for-tu-nate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "generous",
+  "level": 3,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Willing to give more than is expected.",
+    "examples": [
+     "He is generous with his time and money."
+    ]
+   }
+  ],
+  "synonyms": [
+   "giving"
+  ],
+  "antonyms": [
+   "selfish"
+  ],
+  "related": [
+   "kind"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈdʒenərəs/",
+   "syllables": "gen-er-ous"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "genuine",
+  "level": 3,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Real and honest, not false.",
+    "examples": [
+     "She showed genuine concern for the sick child."
+    ]
+   }
+  ],
+  "synonyms": [
+   "authentic"
+  ],
+  "antonyms": [
+   "fake"
+  ],
+  "related": [
+   "sincere"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈdʒenjuɪn/",
+   "syllables": "gen-u-ine"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "improve",
+  "level": 3,
+  "topic": "Education",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To become better or make something better.",
+    "examples": [
+     "Daily reading will improve your vocabulary."
+    ]
+   }
+  ],
+  "synonyms": [
+   "enhance"
+  ],
+  "antonyms": [
+   "worsen"
+  ],
+  "related": [
+   "upgrade"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪmˈpruːv/",
+   "syllables": "im-prove"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "income",
+  "level": 3,
+  "topic": "Money and Economics",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The money that a person earns or receives.",
+    "examples": [
+     "Her main income comes from teaching."
+    ]
+   }
+  ],
+  "synonyms": [
+   "earnings"
+  ],
+  "antonyms": [
+   "expense"
+  ],
+  "related": [
+   "salary"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈɪnkʌm/",
+   "syllables": "in-come"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "independent",
+  "level": 3,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Able to do things without help from others.",
+    "examples": [
+     "She became independent after she left home."
+    ]
+   }
+  ],
+  "synonyms": [
+   "self-reliant"
+  ],
+  "antonyms": [
+   "dependent"
+  ],
+  "related": [
+   "free"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌɪndɪˈpendənt/",
+   "syllables": "in-de-pen-dent"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "influence",
+  "level": 3,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The power to change how people think or act.",
+    "examples": [
+     "Music has a strong influence on young people."
+    ]
+   }
+  ],
+  "synonyms": [
+   "impact"
+  ],
+  "antonyms": [],
+  "related": [
+   "effect"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈɪnfluəns/",
+   "syllables": "in-flu-ence"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "issue",
+  "level": 3,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "An important topic or problem that people discuss.",
+    "examples": [
+     "Water supply is a serious issue in the region."
+    ]
+   }
+  ],
+  "synonyms": [
+   "matter"
+  ],
+  "antonyms": [],
+  "related": [
+   "problem"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈɪʃuː/",
+   "syllables": "is-sue"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "maintain",
+  "level": 3,
+  "topic": "Work and Business",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To keep something in good condition or at the same level.",
+    "examples": [
+     "Workers maintain the roads all year."
+    ]
+   }
+  ],
+  "synonyms": [
+   "preserve"
+  ],
+  "antonyms": [
+   "neglect"
+  ],
+  "related": [
+   "keep"
+  ],
+  "pronunciation": {
+   "ipa": "/meɪnˈteɪn/",
+   "syllables": "main-tain"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "opportunity",
+  "level": 3,
+  "topic": "Work and Business",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A chance to do something good or useful.",
+    "examples": [
+     "The scholarship gave him an opportunity to study abroad."
+    ]
+   }
+  ],
+  "synonyms": [
+   "chance"
+  ],
+  "antonyms": [],
+  "related": [
+   "opening"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌɒpəˈtjuːnəti/",
+   "syllables": "op-por-tu-ni-ty"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "predict",
+  "level": 3,
+  "topic": "Science",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To say what will happen in the future.",
+    "examples": [
+     "No one can predict the exact weather next month."
+    ]
+   }
+  ],
+  "synonyms": [
+   "forecast"
+  ],
+  "antonyms": [],
+  "related": [
+   "expect"
+  ],
+  "pronunciation": {
+   "ipa": "/prɪˈdɪkt/",
+   "syllables": "pre-dict"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "previous",
+  "level": 3,
+  "topic": "Time and Number",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Coming before the present one.",
+    "examples": [
+     "Her previous job was in a bank."
+    ]
+   }
+  ],
+  "synonyms": [
+   "earlier"
+  ],
+  "antonyms": [
+   "next"
+  ],
+  "related": [
+   "former"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈpriːviəs/",
+   "syllables": "pre-vi-ous"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "reliable",
+  "level": 3,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Able to be trusted to do what is expected.",
+    "examples": [
+     "He is a reliable worker who is never late."
+    ]
+   }
+  ],
+  "synonyms": [
+   "dependable"
+  ],
+  "antonyms": [
+   "unreliable"
+  ],
+  "related": [
+   "trusty"
+  ],
+  "pronunciation": {
+   "ipa": "/rɪˈlaɪəbl/",
+   "syllables": "re-li-a-ble"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "resource",
+  "level": 3,
+  "topic": "Nature and Environment",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A supply of something useful, such as water or money.",
+    "examples": [
+     "Clean water is a precious resource."
+    ]
+   }
+  ],
+  "synonyms": [
+   "supply"
+  ],
+  "antonyms": [],
+  "related": [
+   "asset"
+  ],
+  "pronunciation": {
+   "ipa": "/rɪˈsɔːs/",
+   "syllables": "re-source"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "tradition",
+  "level": 3,
+  "topic": "Arts and Culture",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A custom that has been passed down for many years.",
+    "examples": [
+     "Sharing a meal on Sunday is a family tradition."
+    ]
+   }
+  ],
+  "synonyms": [
+   "custom"
+  ],
+  "antonyms": [],
+  "related": [
+   "heritage"
+  ],
+  "pronunciation": {
+   "ipa": "/trəˈdɪʃn/",
+   "syllables": "tra-di-tion"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "urgent",
+  "level": 3,
+  "topic": "Everyday Life",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Needing action or attention right away.",
+    "examples": [
+     "He sent an urgent message to the doctor."
+    ]
+   }
+  ],
+  "synonyms": [
+   "pressing"
+  ],
+  "antonyms": [
+   "trivial"
+  ],
+  "related": [
+   "critical"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈɜːdʒənt/",
+   "syllables": "ur-gent"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "ambiguous",
+  "level": 4,
+  "topic": "Language and Literature",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Having more than one possible meaning.",
+    "examples": [
+     "The ambiguous instructions confused the whole class."
+    ]
+   }
+  ],
+  "synonyms": [
+   "unclear"
+  ],
+  "antonyms": [
+   "clear"
+  ],
+  "related": [
+   "vague"
+  ],
+  "pronunciation": {
+   "ipa": "/æmˈbɪɡjuəs/",
+   "syllables": "am-big-u-ous"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "arbitrary",
+  "level": 4,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Based on personal choice rather than reason or rules.",
+    "examples": [
+     "The judge criticised the arbitrary decision of the committee."
+    ]
+   }
+  ],
+  "synonyms": [
+   "random"
+  ],
+  "antonyms": [
+   "reasoned"
+  ],
+  "related": [
+   "capricious"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈɑːbɪtrəri/",
+   "syllables": "ar-bi-trar-y"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "comprehensive",
+  "level": 4,
+  "topic": "Education",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Including all or nearly all the important parts.",
+    "examples": [
+     "The students received a comprehensive guide to the course."
+    ]
+   }
+  ],
+  "synonyms": [
+   "thorough"
+  ],
+  "antonyms": [
+   "partial"
+  ],
+  "related": [
+   "complete"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌkɒmprɪˈhensɪv/",
+   "syllables": "com-pre-hen-sive"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "controversial",
+  "level": 4,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Causing strong public disagreement.",
+    "examples": [
+     "The controversial law divided the parliament."
+    ]
+   }
+  ],
+  "synonyms": [
+   "disputed"
+  ],
+  "antonyms": [
+   "uncontested"
+  ],
+  "related": [
+   "debate"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌkɒntrəˈvɜːʃl/",
+   "syllables": "con-tro-ver-sial"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "deteriorate",
+  "level": 4,
+  "topic": "Health and Body",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To become worse over time.",
+    "examples": [
+     "His health began to deteriorate after the long illness."
+    ]
+   }
+  ],
+  "synonyms": [
+   "decline"
+  ],
+  "antonyms": [
+   "improve"
+  ],
+  "related": [
+   "worsen"
+  ],
+  "pronunciation": {
+   "ipa": "/dɪˈtɪəriəreɪt/",
+   "syllables": "de-te-ri-o-rate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "discriminate",
+  "level": 4,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To treat a person or group unfairly because of who they are.",
+    "examples": [
+     "The law forbids employers to discriminate on grounds of gender."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "prejudice"
+  ],
+  "pronunciation": {
+   "ipa": "/dɪˈskrɪmɪneɪt/",
+   "syllables": "dis-crim-i-nate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "elaborate",
+  "level": 4,
+  "topic": "Communication",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To give more details about something.",
+    "examples": [
+     "Could you elaborate on your proposal for the budget?"
+    ]
+   }
+  ],
+  "synonyms": [
+   "expand"
+  ],
+  "antonyms": [
+   "summarise"
+  ],
+  "related": [
+   "detail"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪˈlæbəreɪt/",
+   "syllables": "e-lab-o-rate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "eliminate",
+  "level": 4,
+  "topic": "Science",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To remove or get rid of something completely.",
+    "examples": [
+     "The programme aims to eliminate malaria in the region."
+    ]
+   }
+  ],
+  "synonyms": [
+   "eradicate"
+  ],
+  "antonyms": [
+   "introduce"
+  ],
+  "related": [
+   "remove"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪˈlɪmɪneɪt/",
+   "syllables": "e-lim-i-nate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "emphasize",
+  "level": 4,
+  "topic": "Communication",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To give special importance to something.",
+    "examples": [
+     "The speaker emphasized the need for honest leadership."
+    ]
+   }
+  ],
+  "synonyms": [
+   "stress"
+  ],
+  "antonyms": [
+   "downplay"
+  ],
+  "related": [
+   "highlight"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈemfəsaɪz/",
+   "syllables": "em-pha-size"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "entrepreneur",
+  "level": 4,
+  "topic": "Work and Business",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A person who starts a business and takes financial risks.",
+    "examples": [
+     "The young entrepreneur opened three shops in two years."
+    ]
+   }
+  ],
+  "synonyms": [
+   "founder"
+  ],
+  "antonyms": [],
+  "related": [
+   "businessman"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌɒntrəprəˈnɜː/",
+   "syllables": "en-tre-pre-neur"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "fluctuate",
+  "level": 4,
+  "topic": "Money and Economics",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To change often, rising and falling.",
+    "examples": [
+     "Fuel prices fluctuate throughout the year."
+    ]
+   }
+  ],
+  "synonyms": [
+   "vary"
+  ],
+  "antonyms": [
+   "stabilise"
+  ],
+  "related": [
+   "waver"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈflʌktʃueɪt/",
+   "syllables": "fluc-tu-ate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "hypothesis",
+  "level": 4,
+  "topic": "Science",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "An idea that is suggested as an explanation and then tested.",
+    "examples": [
+     "The scientist tested her hypothesis with a careful experiment."
+    ]
+   }
+  ],
+  "synonyms": [
+   "theory"
+  ],
+  "antonyms": [],
+  "related": [
+   "assumption"
+  ],
+  "pronunciation": {
+   "ipa": "/haɪˈpɒθəsɪs/",
+   "syllables": "hy-poth-e-sis"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "implement",
+  "level": 4,
+  "topic": "Work and Business",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To put a plan or decision into action.",
+    "examples": [
+     "The ministry will implement the new policy next term."
+    ]
+   }
+  ],
+  "synonyms": [
+   "execute"
+  ],
+  "antonyms": [],
+  "related": [
+   "carry out"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈɪmplɪment/",
+   "syllables": "im-ple-ment"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "inevitable",
+  "level": 4,
+  "topic": "Philosophy",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Certain to happen and impossible to avoid.",
+    "examples": [
+     "With so much rain, flooding was inevitable."
+    ]
+   }
+  ],
+  "synonyms": [
+   "unavoidable"
+  ],
+  "antonyms": [
+   "avoidable"
+  ],
+  "related": [
+   "certain"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪnˈevɪtəbl/",
+   "syllables": "in-ev-i-ta-ble"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "infrastructure",
+  "level": 4,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The basic systems a country needs, such as roads and power.",
+    "examples": [
+     "The government plans to invest in rural infrastructure."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "roads"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈɪnfrəstrʌktʃə/",
+   "syllables": "in-fra-struc-ture"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "inherent",
+  "level": 4,
+  "topic": "Philosophy",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Existing as a natural and permanent part of something.",
+    "examples": [
+     "Risk is inherent in every business venture."
+    ]
+   }
+  ],
+  "synonyms": [
+   "intrinsic"
+  ],
+  "antonyms": [
+   "external"
+  ],
+  "related": [
+   "innate"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪnˈherənt/",
+   "syllables": "in-her-ent"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "legitimate",
+  "level": 4,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Allowed by law or based on good reasons.",
+    "examples": [
+     "The court accepted her legitimate claim to the land."
+    ]
+   }
+  ],
+  "synonyms": [
+   "lawful"
+  ],
+  "antonyms": [
+   "illegal"
+  ],
+  "related": [
+   "valid"
+  ],
+  "pronunciation": {
+   "ipa": "/lɪˈdʒɪtɪmət/",
+   "syllables": "le-git-i-mate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "mitigate",
+  "level": 4,
+  "topic": "Nature and Environment",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To make something bad less serious or harmful.",
+    "examples": [
+     "Planting trees can mitigate the effects of erosion."
+    ]
+   }
+  ],
+  "synonyms": [
+   "reduce"
+  ],
+  "antonyms": [
+   "worsen"
+  ],
+  "related": [
+   "alleviate"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈmɪtɪɡeɪt/",
+   "syllables": "mit-i-gate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "obsolete",
+  "level": 4,
+  "topic": "Technology",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "No longer used because something newer is better.",
+    "examples": [
+     "Typewriters became obsolete after computers arrived."
+    ]
+   }
+  ],
+  "synonyms": [
+   "outdated"
+  ],
+  "antonyms": [
+   "modern"
+  ],
+  "related": [
+   "archaic"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈɒbsəliːt/",
+   "syllables": "ob-so-lete"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "perpetual",
+  "level": 4,
+  "topic": "Time and Number",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Continuing without stopping or changing.",
+    "examples": [
+     "The village lived in perpetual fear of drought."
+    ]
+   }
+  ],
+  "synonyms": [
+   "endless"
+  ],
+  "antonyms": [
+   "temporary"
+  ],
+  "related": [
+   "constant"
+  ],
+  "pronunciation": {
+   "ipa": "/pəˈpetʃuəl/",
+   "syllables": "per-pet-u-al"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "phenomenon",
+  "level": 4,
+  "topic": "Science",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A fact or event that can be observed, especially an unusual one.",
+    "examples": [
+     "The northern lights are a remarkable natural phenomenon."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "occurrence"
+  ],
+  "pronunciation": {
+   "ipa": "/fəˈnɒmɪnən/",
+   "syllables": "phe-nom-e-non"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "plausible",
+  "level": 4,
+  "topic": "Philosophy",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Seeming reasonable and likely to be true.",
+    "examples": [
+     "The detective found his excuse plausible at first."
+    ]
+   }
+  ],
+  "synonyms": [
+   "credible"
+  ],
+  "antonyms": [
+   "implausible"
+  ],
+  "related": [
+   "believable"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈplɔːzəbl/",
+   "syllables": "plau-si-ble"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "prejudice",
+  "level": 4,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "An unfair opinion formed without knowing the facts.",
+    "examples": [
+     "Education helps to reduce prejudice in society."
+    ]
+   }
+  ],
+  "synonyms": [
+   "bias"
+  ],
+  "antonyms": [
+   "fairness"
+  ],
+  "related": [
+   "bigotry"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈpredʒudɪs/",
+   "syllables": "prej-u-dice"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "proficient",
+  "level": 4,
+  "topic": "Education",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Skilled and able to do something well.",
+    "examples": [
+     "She is proficient in three languages."
+    ]
+   }
+  ],
+  "synonyms": [
+   "skilled"
+  ],
+  "antonyms": [
+   "incompetent"
+  ],
+  "related": [
+   "adept"
+  ],
+  "pronunciation": {
+   "ipa": "/prəˈfɪʃnt/",
+   "syllables": "pro-fi-cient"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "reconcile",
+  "level": 4,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To make two people or ideas agree again.",
+    "examples": [
+     "The mediator helped to reconcile the two families."
+    ]
+   }
+  ],
+  "synonyms": [
+   "reunite"
+  ],
+  "antonyms": [
+   "divide"
+  ],
+  "related": [
+   "settle"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈrekənsaɪl/",
+   "syllables": "rec-on-cile"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "scrutinize",
+  "level": 4,
+  "topic": "Science",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To examine something very carefully.",
+    "examples": [
+     "Auditors scrutinize every figure in the accounts."
+    ]
+   }
+  ],
+  "synonyms": [
+   "inspect"
+  ],
+  "antonyms": [
+   "ignore"
+  ],
+  "related": [
+   "examine"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈskruːtənaɪz/",
+   "syllables": "scru-ti-nize"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "sustainable",
+  "level": 4,
+  "topic": "Nature and Environment",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Able to continue without harming the environment.",
+    "examples": [
+     "The town is investing in sustainable energy."
+    ]
+   }
+  ],
+  "synonyms": [
+   "viable"
+  ],
+  "antonyms": [
+   "wasteful"
+  ],
+  "related": [
+   "renewable"
+  ],
+  "pronunciation": {
+   "ipa": "/səˈsteɪnəbl/",
+   "syllables": "sus-tain-a-ble"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "tangible",
+  "level": 4,
+  "topic": "Philosophy",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Real enough to be touched or clearly seen.",
+    "examples": [
+     "The project produced tangible benefits for the village."
+    ]
+   }
+  ],
+  "synonyms": [
+   "concrete"
+  ],
+  "antonyms": [
+   "abstract"
+  ],
+  "related": [
+   "palpable"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈtændʒəbl/",
+   "syllables": "tan-gi-ble"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "unanimous",
+  "level": 4,
+  "topic": "Politics and Government",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Agreed on by everyone.",
+    "examples": [
+     "The jury reached a unanimous verdict."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "divided"
+  ],
+  "related": [
+   "agreed"
+  ],
+  "pronunciation": {
+   "ipa": "/juˈnænɪməs/",
+   "syllables": "u-nan-i-mous"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "vulnerable",
+  "level": 4,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Easily hurt, harmed or attacked.",
+    "examples": [
+     "Young children are especially vulnerable to disease."
+    ]
+   }
+  ],
+  "synonyms": [
+   "exposed"
+  ],
+  "antonyms": [
+   "protected"
+  ],
+  "related": [
+   "defenceless"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈvʌlnərəbl/",
+   "syllables": "vul-ner-a-ble"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "accountability",
+  "level": 4,
+  "topic": "Politics and Government",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The duty to explain and take responsibility for your actions.",
+    "examples": [
+     "Voters demand greater accountability from their leaders."
+    ]
+   }
+  ],
+  "synonyms": [
+   "responsibility"
+  ],
+  "antonyms": [],
+  "related": [
+   "answerability"
+  ],
+  "pronunciation": {
+   "ipa": "/əˌkaʊntəˈbɪləti/",
+   "syllables": "ac-count-a-bil-i-ty"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "bureaucracy",
+  "level": 4,
+  "topic": "Politics and Government",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A system of government with many rules and officials.",
+    "examples": [
+     "Opening a business meant dealing with endless bureaucracy."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "paperwork"
+  ],
+  "pronunciation": {
+   "ipa": "/bjʊəˈrɒkrəsi/",
+   "syllables": "bu-reauc-ra-cy"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "collaboration",
+  "level": 4,
+  "topic": "Work and Business",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The act of working together to achieve something.",
+    "examples": [
+     "The vaccine was the result of international collaboration."
+    ]
+   }
+  ],
+  "synonyms": [
+   "teamwork"
+  ],
+  "antonyms": [
+   "rivalry"
+  ],
+  "related": [
+   "partnership"
+  ],
+  "pronunciation": {
+   "ipa": "/kəˌlæbəˈreɪʃn/",
+   "syllables": "col-lab-o-ra-tion"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "constitution",
+  "level": 4,
+  "topic": "Politics and Government",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The basic laws that set out how a country is governed.",
+    "examples": [
+     "The constitution protects the rights of every citizen."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "charter"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌkɒnstɪˈtjuːʃn/",
+   "syllables": "con-sti-tu-tion"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "discrepancy",
+  "level": 4,
+  "topic": "Money and Economics",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A difference between things that should be the same.",
+    "examples": [
+     "The accountant found a discrepancy in the sales figures."
+    ]
+   }
+  ],
+  "synonyms": [
+   "mismatch"
+  ],
+  "antonyms": [
+   "agreement"
+  ],
+  "related": [
+   "inconsistency"
+  ],
+  "pronunciation": {
+   "ipa": "/dɪˈskrepənsi/",
+   "syllables": "dis-crep-an-cy"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "fundamental",
+  "level": 4,
+  "topic": "Philosophy",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Forming the most basic and important part of something.",
+    "examples": [
+     "Education is a fundamental human right."
+    ]
+   }
+  ],
+  "synonyms": [
+   "essential"
+  ],
+  "antonyms": [
+   "minor"
+  ],
+  "related": [
+   "basic"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌfʌndəˈmentl/",
+   "syllables": "fun-da-men-tal"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "indigenous",
+  "level": 4,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Originally living or growing in a particular place.",
+    "examples": [
+     "Indigenous communities have farmed this valley for centuries."
+    ]
+   }
+  ],
+  "synonyms": [
+   "native"
+  ],
+  "antonyms": [
+   "foreign"
+  ],
+  "related": [
+   "aboriginal"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪnˈdɪdʒənəs/",
+   "syllables": "in-dig-e-nous"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "jurisdiction",
+  "level": 4,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The official power to make legal decisions in an area.",
+    "examples": [
+     "The case falls outside the jurisdiction of this court."
+    ]
+   }
+  ],
+  "synonyms": [
+   "authority"
+  ],
+  "antonyms": [],
+  "related": [
+   "territory"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌdʒʊərɪsˈdɪkʃn/",
+   "syllables": "ju-ris-dic-tion"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "legislation",
+  "level": 4,
+  "topic": "Politics and Government",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Laws that are made by a government.",
+    "examples": [
+     "New legislation will protect workers from unfair dismissal."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "statute"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌledʒɪsˈleɪʃn/",
+   "syllables": "leg-is-la-tion"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "enlightenment",
+  "level": 4,
+  "topic": "Philosophy",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A state of greater knowledge and understanding.",
+    "examples": [
+     "Reading brought her a deep sense of enlightenment."
+    ]
+   }
+  ],
+  "synonyms": [
+   "insight"
+  ],
+  "antonyms": [
+   "ignorance"
+  ],
+  "related": [
+   "wisdom"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪnˈlaɪtnmənt/",
+   "syllables": "en-light-en-ment"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "ameliorate",
+  "level": 5,
+  "topic": "Language and Literature",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To make a bad or unsatisfactory situation better.",
+    "examples": [
+     "New drainage will ameliorate the flooding that afflicts the district."
+    ]
+   }
+  ],
+  "synonyms": [
+   "improve"
+  ],
+  "antonyms": [
+   "aggravate"
+  ],
+  "related": [
+   "alleviate"
+  ],
+  "pronunciation": {
+   "ipa": "/əˈmiːliəreɪt/",
+   "syllables": "a-me-lio-rate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "obfuscate",
+  "level": 5,
+  "topic": "Language and Literature",
+  "senses": [
+   {
+    "pos": "verb",
+    "definition": "To make something deliberately unclear or difficult to understand.",
+    "examples": [
+     "The minister sought to obfuscate the true cost of the project."
+    ]
+   }
+  ],
+  "synonyms": [
+   "obscure"
+  ],
+  "antonyms": [
+   "clarify"
+  ],
+  "related": [
+   "confuse"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈɒbfʌskeɪt/",
+   "syllables": "ob-fus-cate"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "perfunctory",
+  "level": 5,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Done quickly and without real care or interest.",
+    "examples": [
+     "He gave the report only a perfunctory glance before signing it."
+    ]
+   }
+  ],
+  "synonyms": [
+   "cursory"
+  ],
+  "antonyms": [
+   "thorough"
+  ],
+  "related": [
+   "superficial"
+  ],
+  "pronunciation": {
+   "ipa": "/pəˈfʌŋktəri/",
+   "syllables": "per-func-to-ry"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "ostentatious",
+  "level": 5,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Designed to impress others with wealth or importance.",
+    "examples": [
+     "The ostentatious mansion was visible from the entire valley."
+    ]
+   }
+  ],
+  "synonyms": [
+   "showy"
+  ],
+  "antonyms": [
+   "modest"
+  ],
+  "related": [
+   "flamboyant"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌɒstenˈteɪʃəs/",
+   "syllables": "os-ten-ta-tious"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "recalcitrant",
+  "level": 5,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Stubbornly refusing to obey rules or authority.",
+    "examples": [
+     "The recalcitrant pupil ignored every instruction."
+    ]
+   }
+  ],
+  "synonyms": [
+   "defiant"
+  ],
+  "antonyms": [
+   "obedient"
+  ],
+  "related": [
+   "unruly"
+  ],
+  "pronunciation": {
+   "ipa": "/rɪˈkælsɪtrənt/",
+   "syllables": "re-cal-ci-trant"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "sycophant",
+  "level": 5,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A person who flatters powerful people to gain an advantage.",
+    "examples": [
+     "The director surrounded himself with sycophants who never disagreed."
+    ]
+   }
+  ],
+  "synonyms": [
+   "flatterer"
+  ],
+  "antonyms": [
+   "critic"
+  ],
+  "related": [
+   "toady"
+  ],
+  "pronunciation": {
+   "ipa": "/ˈsɪkəfænt/",
+   "syllables": "syc-o-phant"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "pernicious",
+  "level": 5,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Having a harmful effect, especially in a gradual and subtle way.",
+    "examples": [
+     "The pernicious rumour slowly destroyed the company's reputation."
+    ]
+   }
+  ],
+  "synonyms": [
+   "destructive"
+  ],
+  "antonyms": [
+   "beneficial"
+  ],
+  "related": [
+   "insidious"
+  ],
+  "pronunciation": {
+   "ipa": "/pəˈnɪʃəs/",
+   "syllables": "per-ni-cious"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "quixotic",
+  "level": 5,
+  "topic": "Philosophy",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Extremely idealistic and unrealistic about what can be achieved.",
+    "examples": [
+     "Their quixotic plan to end poverty in a year was admired but doomed."
+    ]
+   }
+  ],
+  "synonyms": [
+   "idealistic"
+  ],
+  "antonyms": [
+   "pragmatic"
+  ],
+  "related": [
+   "visionary"
+  ],
+  "pronunciation": {
+   "ipa": "/kwɪkˈsɒtɪk/",
+   "syllables": "quix-ot-ic"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "ineffable",
+  "level": 5,
+  "topic": "Philosophy",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Too great or intense to be described in words.",
+    "examples": [
+     "She felt an ineffable joy as the choir began to sing."
+    ]
+   }
+  ],
+  "synonyms": [
+   "inexpressible"
+  ],
+  "antonyms": [
+   "describable"
+  ],
+  "related": [
+   "indescribable"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪnˈefəbl/",
+   "syllables": "in-ef-fa-ble"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "loquacious",
+  "level": 5,
+  "topic": "Communication",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Tending to talk a great deal.",
+    "examples": [
+     "The loquacious host kept the guests entertained until midnight."
+    ]
+   }
+  ],
+  "synonyms": [
+   "talkative"
+  ],
+  "antonyms": [
+   "taciturn"
+  ],
+  "related": [
+   "garrulous"
+  ],
+  "pronunciation": {
+   "ipa": "/ləʊˈkweɪʃəs/",
+   "syllables": "lo-qua-cious"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "cacophony",
+  "level": 5,
+  "topic": "Arts and Culture",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A harsh and unpleasant mixture of loud sounds.",
+    "examples": [
+     "A cacophony of horns filled the crowded junction."
+    ]
+   }
+  ],
+  "synonyms": [
+   "din"
+  ],
+  "antonyms": [
+   "harmony"
+  ],
+  "related": [
+   "racket"
+  ],
+  "pronunciation": {
+   "ipa": "/kəˈkɒfəni/",
+   "syllables": "ca-coph-o-ny"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "serendipity",
+  "level": 5,
+  "topic": "Philosophy",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The happy chance of finding something good without looking for it.",
+    "examples": [
+     "By pure serendipity, she met her future partner in the library."
+    ]
+   }
+  ],
+  "synonyms": [
+   "fortune"
+  ],
+  "antonyms": [
+   "misfortune"
+  ],
+  "related": [
+   "luck"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌserənˈdɪpəti/",
+   "syllables": "ser-en-dip-i-ty"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "surreptitious",
+  "level": 5,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Done secretly so that others do not notice.",
+    "examples": [
+     "He cast a surreptitious glance at his neighbour's answers."
+    ]
+   }
+  ],
+  "synonyms": [
+   "secretive"
+  ],
+  "antonyms": [
+   "open"
+  ],
+  "related": [
+   "stealthy"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌsʌrəpˈtɪʃəs/",
+   "syllables": "sur-rep-ti-tious"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "juxtaposition",
+  "level": 5,
+  "topic": "Arts and Culture",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The placing of two things close together to show a contrast.",
+    "examples": [
+     "The film's juxtaposition of wealth and poverty was deeply moving."
+    ]
+   }
+  ],
+  "synonyms": [
+   "contrast"
+  ],
+  "antonyms": [],
+  "related": [
+   "comparison"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌdʒʌkstəpəˈzɪʃn/",
+   "syllables": "jux-ta-po-si-tion"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "vicissitude",
+  "level": 5,
+  "topic": "Philosophy",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A change of circumstances, usually unwelcome and beyond one's control.",
+    "examples": [
+     "The family survived the vicissitudes of war and exile."
+    ]
+   }
+  ],
+  "synonyms": [
+   "upheaval"
+  ],
+  "antonyms": [
+   "stability"
+  ],
+  "related": [
+   "fluctuation"
+  ],
+  "pronunciation": {
+   "ipa": "/vɪˈsɪsɪtjuːd/",
+   "syllables": "vi-cis-si-tude"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "indefatigable",
+  "level": 5,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Never becoming tired; persisting tirelessly.",
+    "examples": [
+     "The indefatigable nurse worked through the night for weeks."
+    ]
+   }
+  ],
+  "synonyms": [
+   "tireless"
+  ],
+  "antonyms": [
+   "weary"
+  ],
+  "related": [
+   "untiring"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌɪndɪˈfætɪɡəbl/",
+   "syllables": "in-de-fat-i-ga-ble"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "inscrutable",
+  "level": 5,
+  "topic": "Philosophy",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Impossible to understand or interpret.",
+    "examples": [
+     "The judge's inscrutable expression gave nothing away."
+    ]
+   }
+  ],
+  "synonyms": [
+   "enigmatic"
+  ],
+  "antonyms": [
+   "transparent"
+  ],
+  "related": [
+   "mysterious"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪnˈskruːtəbl/",
+   "syllables": "in-scru-ta-ble"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "pusillanimous",
+  "level": 5,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Lacking courage; timid and cowardly.",
+    "examples": [
+     "The pusillanimous official refused to defend his own staff."
+    ]
+   }
+  ],
+  "synonyms": [
+   "cowardly"
+  ],
+  "antonyms": [
+   "courageous"
+  ],
+  "related": [
+   "timorous"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌpjuːsɪˈlænɪməs/",
+   "syllables": "pu-sil-lan-i-mous"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "perspicacious",
+  "level": 5,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Having a ready insight into things; shrewd.",
+    "examples": [
+     "A perspicacious investor, she sold before the market collapsed."
+    ]
+   }
+  ],
+  "synonyms": [
+   "shrewd"
+  ],
+  "antonyms": [
+   "obtuse"
+  ],
+  "related": [
+   "astute"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌpɜːspɪˈkeɪʃəs/",
+   "syllables": "per-spi-ca-cious"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "obsequious",
+  "level": 5,
+  "topic": "Character and Personality",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Too eager to please or obey someone important.",
+    "examples": [
+     "The obsequious assistant agreed with every word the manager said."
+    ]
+   }
+  ],
+  "synonyms": [
+   "servile"
+  ],
+  "antonyms": [
+   "assertive"
+  ],
+  "related": [
+   "fawning"
+  ],
+  "pronunciation": {
+   "ipa": "/əbˈsiːkwiəs/",
+   "syllables": "ob-se-qui-ous"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "equanimity",
+  "level": 5,
+  "topic": "Emotions and Feelings",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Calmness and composure, especially in a difficult situation.",
+    "examples": [
+     "She accepted the bad news with remarkable equanimity."
+    ]
+   }
+  ],
+  "synonyms": [
+   "composure"
+  ],
+  "antonyms": [
+   "agitation"
+  ],
+  "related": [
+   "serenity"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌekwəˈnɪməti/",
+   "syllables": "e-qua-nim-i-ty"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "intransigence",
+  "level": 5,
+  "topic": "Politics and Government",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Unwillingness to change one's views or to agree with others.",
+    "examples": [
+     "The union's intransigence prolonged the strike for months."
+    ]
+   }
+  ],
+  "synonyms": [
+   "obstinacy"
+  ],
+  "antonyms": [
+   "flexibility"
+  ],
+  "related": [
+   "stubbornness"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪnˈtrænsɪdʒəns/",
+   "syllables": "in-tran-si-gence"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "anthropomorphic",
+  "level": 5,
+  "topic": "Language and Literature",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Giving human qualities to animals, gods or objects.",
+    "examples": [
+     "The fable features anthropomorphic animals who debate like senators."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "personified"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌænθrəpəˈmɔːfɪk/",
+   "syllables": "an-thro-po-mor-phic"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "bioluminescence",
+  "level": 5,
+  "topic": "Science",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "Light produced by living organisms such as fireflies.",
+    "examples": [
+     "Bioluminescence turned the waves a ghostly blue at night."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "glow"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌbaɪəʊˌluːmɪˈnesns/",
+   "syllables": "bi-o-lu-mi-nes-cence"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "circumlocution",
+  "level": 5,
+  "topic": "Language and Literature",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The use of many words where fewer would do.",
+    "examples": [
+     "His circumlocution hid the fact that he had no answer."
+    ]
+   }
+  ],
+  "synonyms": [
+   "verbosity"
+  ],
+  "antonyms": [
+   "brevity"
+  ],
+  "related": [
+   "waffle"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌsɜːkəmləˈkjuːʃn/",
+   "syllables": "cir-cum-lo-cu-tion"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "disenfranchisement",
+  "level": 5,
+  "topic": "Politics and Government",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The act of taking away the right to vote or other civil rights.",
+    "examples": [
+     "Historians study the disenfranchisement of minority voters."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [
+   "enfranchisement"
+  ],
+  "related": [
+   "exclusion"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌdɪsɪnˈfræntʃaɪzmənt/",
+   "syllables": "dis-en-fran-chise-ment"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "incontrovertible",
+  "level": 5,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Too clear or certain to be denied or disputed.",
+    "examples": [
+     "The video provided incontrovertible proof of the theft."
+    ]
+   }
+  ],
+  "synonyms": [
+   "indisputable"
+  ],
+  "antonyms": [
+   "doubtful"
+  ],
+  "related": [
+   "undeniable"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌɪnkɒntrəˈvɜːtɪbl/",
+   "syllables": "in-con-tro-vert-i-ble"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "institutionalization",
+  "level": 5,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The process of making something a fixed part of a system or organisation.",
+    "examples": [
+     "The institutionalization of the new rules took several years."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "formalisation"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌɪnstɪˌtjuːʃənəlaɪˈzeɪʃn/",
+   "syllables": "in-sti-tu-tion-al-i-za-tion"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "internationalization",
+  "level": 5,
+  "topic": "Work and Business",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The process of making something work across many countries.",
+    "examples": [
+     "The internationalization of the company doubled its customer base."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "globalisation"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌɪntəˌnæʃnəlaɪˈzeɪʃn/",
+   "syllables": "in-ter-na-tion-al-i-za-tion"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "counterrevolutionary",
+  "level": 5,
+  "topic": "Politics and Government",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Opposed to a revolution or trying to reverse its results.",
+    "examples": [
+     "The new regime arrested counterrevolutionary writers."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "reactionary"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌkaʊntəˌrevəˈluːʃənəri/",
+   "syllables": "coun-ter-rev-o-lu-tion-ar-y"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "electrocardiograph",
+  "level": 5,
+  "topic": "Medicine",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A machine that records the electrical activity of the heart.",
+    "examples": [
+     "The nurse attached an electrocardiograph to the patient's chest."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "heart"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪˌlektrəʊˈkɑːdiəɡrɑːf/",
+   "syllables": "e-lec-tro-car-di-o-graph"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "psychophysiological",
+  "level": 5,
+  "topic": "Science",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Relating to the connection between mental and bodily processes.",
+    "examples": [
+     "The lab ran psychophysiological tests on athletes under stress."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "mind"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌsaɪkəʊˌfɪziəˈlɒdʒɪkl/",
+   "syllables": "psy-cho-phys-i-o-log-i-cal"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "immunohistochemistry",
+  "level": 5,
+  "topic": "Medicine",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A laboratory method that uses antibodies to find substances in tissue.",
+    "examples": [
+     "Immunohistochemistry confirmed the diagnosis from the biopsy sample."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "tissue"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌɪmjʊnəʊˌhɪstəʊˈkemɪstri/",
+   "syllables": "im-mu-no-his-to-chem-is-try"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "gastroenterologist",
+  "level": 5,
+  "topic": "Medicine",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A doctor who treats diseases of the stomach and intestines.",
+    "examples": [
+     "The gastroenterologist recommended a change of diet."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "physician"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌɡæstrəʊˌentəˈrɒlədʒɪst/",
+   "syllables": "gas-tro-en-ter-ol-o-gist"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "interdenominational",
+  "level": 5,
+  "topic": "Society and Law",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Involving members of different religious groups.",
+    "examples": [
+     "An interdenominational service was held for the victims."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "ecumenical"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌɪntədɪˌnɒmɪˈneɪʃənl/",
+   "syllables": "in-ter-de-nom-i-na-tion-al"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "electroencephalographically",
+  "level": 5,
+  "topic": "Medicine",
+  "senses": [
+   {
+    "pos": "adverb",
+    "definition": "By means of recording the electrical activity of the brain.",
+    "examples": [
+     "The patient was monitored electroencephalographically during surgery."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "monitored"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪˌlektrəʊenˌsefələˈɡræfɪkli/",
+   "syllables": "e-lec-tro-en-ceph-a-lo-graph-i-cal-ly"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "incomprehensible",
+  "level": 5,
+  "topic": "Language and Literature",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Impossible to understand.",
+    "examples": [
+     "The contract was written in incomprehensible legal language."
+    ]
+   }
+  ],
+  "synonyms": [
+   "unintelligible"
+  ],
+  "antonyms": [
+   "clear"
+  ],
+  "related": [
+   "baffling"
+  ],
+  "pronunciation": {
+   "ipa": "/ɪnˌkɒmprɪˈhensəbl/",
+   "syllables": "in-com-pre-hen-si-ble"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "unconstitutional",
+  "level": 5,
+  "topic": "Politics and Government",
+  "senses": [
+   {
+    "pos": "adjective",
+    "definition": "Not allowed by the basic laws of a country.",
+    "examples": [
+     "The court ruled the ban unconstitutional."
+    ]
+   }
+  ],
+  "synonyms": [
+   "illegal"
+  ],
+  "antonyms": [
+   "lawful"
+  ],
+  "related": [
+   "invalid"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌʌnkɒnstɪˈtjuːʃənl/",
+   "syllables": "un-con-sti-tu-tion-al"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "overgeneralization",
+  "level": 5,
+  "topic": "Philosophy",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "A broad claim drawn from too little evidence.",
+    "examples": [
+     "Calling all teenagers lazy is a common overgeneralization."
+    ]
+   }
+  ],
+  "synonyms": [],
+  "antonyms": [],
+  "related": [
+   "stereotype"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌəʊvəˌdʒenrəlaɪˈzeɪʃn/",
+   "syllables": "o-ver-gen-er-al-i-za-tion"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ },
+ {
+  "headword": "misappropriation",
+  "level": 5,
+  "topic": "Money and Economics",
+  "senses": [
+   {
+    "pos": "noun",
+    "definition": "The dishonest use of money that belongs to someone else.",
+    "examples": [
+     "The treasurer was jailed for misappropriation of club funds."
+    ]
+   }
+  ],
+  "synonyms": [
+   "embezzlement"
+  ],
+  "antonyms": [],
+  "related": [
+   "fraud"
+  ],
+  "pronunciation": {
+   "ipa": "/ˌmɪsəˌprəʊpriˈeɪʃn/",
+   "syllables": "mis-ap-pro-pri-a-tion"
+  },
+  "etymology": "",
+  "common_mistakes": "",
+  "usage_note": ""
+ }
+]

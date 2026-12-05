@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<h1>Overview</h1>
+<div class="grid" id="stats">
+  <a class="stat" href="/admin/payments"><span data-stat="awaiting_verification">{{ stats.awaiting_verification }}</span><small>Awaiting payment check</small></a>
+  <a class="stat" href="/admin/payments"><span data-stat="awaiting_code">{{ stats.awaiting_code }}</span><small>Verified, code not issued</small></a>
+  <a class="stat" href="/admin/payments"><span data-stat="code_out">{{ stats.code_out }}</span><small>Code issued, not used</small></a>
+  <a class="stat" href="/admin/subscriptions"><span data-stat="active_pro">{{ stats.active_pro }}</span><small>Active Pro learners</small></a>
+  <a class="stat {{ 'alert' if stats.locked }}" href="/admin/locked"><span data-stat="locked">{{ stats.locked }}</span><small>Locked by code limit</small></a>
+  <div class="stat"><span data-stat="revenue_month">{{ stats.revenue_month_kobo | naira }}</span><small>Verified this month</small></div>
+  <div class="stat"><span data-stat="learners">{{ stats.learners }}</span><small>Learners</small></div>
+</div>
+<section class="card"><h2>Latest alerts</h2>
+  <ul class="notes" id="notes">
+  {% for n in notes %}<li class="{{ 'unread' if not n.read_at }}"><b>{{ n.title }}</b><br><small>{{ n.body }}</small></li>
+  {% else %}<li class="muted">Nothing yet.</li>{% endfor %}
+  </ul>
+</section>
+{% endblock %}

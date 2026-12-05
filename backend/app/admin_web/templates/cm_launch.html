@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Launch{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+<h1>Launch</h1>
+<p class="muted">The launch is signed off when every line below is signed. A line the system can check cannot be signed while its check says no. You are signed in as {{ role or 'no channel role' }}.</p>
+<p>{% if d.ready %}<span class="rag green"></span><b>Every item is signed. The launch is signed off.</b>{% else %}<span class="rag amber"></span>The launch is not signed off yet.{% endif %}</p>
+
+<section class="card"><h2>Checklist</h2>
+<div class="scroll"><table><tr><th>Item</th><th>Check</th><th>Signed</th>{% if can_manage %}<th></th>{% endif %}</tr>
+{% for r in d['items'] %}<tr><td>{{ r.item.label }}</td>
+<td>{% if r.item.auto %}{% if r.ok %}<span class="rag green"></span>ok{% else %}<span class="rag red"></span>{{ r.why }}{% endif %}{% else %}<span class="muted">a person confirms it</span>{% endif %}</td>
+<td>{% if r.row and r.row.status == 'signed' %}{{ r.row.signed_by }}, {{ r.row.signed_at|cm_when }}{% if r.row.note %}<br>{{ r.row.note }}{% endif %}{% else %}not yet{% endif %}</td>
+{% if can_manage %}<td>{% if r.row and r.row.status == 'signed' %}<form method="post" action="/admin/cm/launch/unsign"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="key" value="{{ r.item.key }}"><button class="btn small ghost">Remove</button></form>
+{% else %}<form method="post" action="/admin/cm/launch/sign" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="key" value="{{ r.item.key }}"><input name="note" placeholder="note" aria-label="Note"><button class="btn small">Sign</button></form>{% endif %}</td>{% endif %}</tr>{% endfor %}</table></div></section>
+
+<section class="card"><h2>Failure drills</h2>
+<p class="muted">Run each on the staging server (see docs/FAILURE_DRILLS.md), then record how it went.</p>
+<div class="scroll"><table><tr><th>Drill</th><th>Latest result</th></tr>
+{% for k, label in d.drills.items() %}<tr><td>{{ label }}</td><td>{% if d.latest.get(k) == 'passed' %}<span class="rag green"></span>passed{% elif d.latest.get(k) == 'failed' %}<span class="rag red"></span>failed{% else %}not run{% endif %}</td></tr>{% endfor %}</table></div>
+{% if can_manage %}<form method="post" action="/admin/cm/launch/drill" class="row"><input type="hidden" name="csrf" value="{{ csrf }}">
+<select name="drill" aria-label="Drill">{% for k, label in d.drills.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select>
+<select name="result" aria-label="Result"><option value="passed">passed</option><option value="failed">failed</option></select><input name="note" placeholder="what you saw" aria-label="Note"><button class="btn small">Record</button></form>{% endif %}
+{% if d.history %}<div class="scroll"><table><tr><th>When</th><th>Drill</th><th>Result</th><th>By</th><th>Note</th></tr>{% for h in d.history %}<tr><td>{{ h.ran_at|cm_when }}</td><td>{{ h.drill }}</td><td>{{ h.result }}</td><td>{{ h.ran_by }}</td><td>{{ h.note }}</td></tr>{% endfor %}</table></div>{% endif %}</section>
+
+<section class="card"><h2>Pilot week</h2>
+{% if d.pilot %}{% set p = d.pilot.result %}
+<p>{% if p.status == 'running' %}<span class="rag amber"></span>Day {{ p.day_no }} of 7, started {{ d.pilot.pilot.started_at|cm_when }}.{% elif p.status == 'passed' %}<span class="rag green"></span>The pilot week finished with no unresolved alerts.{% else %}<span class="rag red"></span>The pilot week finished with unresolved alerts: {{ p.unresolved|join(', ') }}.{% endif %}</p>
+<div class="scroll"><table><tr><th>Day</th><th>Date</th><th>Alerts raised</th><th>Alerts resolved</th></tr>{% for x in p.days %}<tr><td>{{ x.day }}</td><td>{{ x.date }}</td><td>{{ x.opened }}</td><td>{{ x.resolved }}</td></tr>{% endfor %}</table></div>
+{% if p.status == 'running' and p.unresolved %}<p class="muted">Open now: {{ p.unresolved|join(', ') }}. Each must be resolved before the week ends.</p>{% endif %}
+{% if can_manage and p.status == 'running' %}<form method="post" action="/admin/cm/launch/pilot/stop"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Stop the pilot</button></form>{% endif %}
+{% else %}<p class="muted">No pilot week has been started.</p>{% endif %}
+{% if can_manage and (not d.pilot or d.pilot.result.status != 'running') %}<form method="post" action="/admin/cm/launch/pilot/start"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn">Start a pilot week now</button></form>{% endif %}</section>
+{% endblock %}

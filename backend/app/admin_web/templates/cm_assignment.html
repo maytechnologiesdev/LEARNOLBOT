@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Assignment {{ d.a.id }}{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+{% set a = d.a %}
+<h1>Take-away assignment: {{ a.plan.topic or (d.session.title if d.session else '') }}</h1>
+<p class="muted"><a href="/admin/cm/assignments/">All assignments</a> &middot; {{ d.chat.title or d.chat.chat_id }} &middot; class day {{ a.day }}{% if d.session %} &middot; <a href="/admin/cm/sessions/{{ d.session.id }}">the class session</a>{% endif %}</p>
+<table>
+<tr><td>Status</td><td><span class="rag {{ 'green' if a.status in ('open', 'reviewed') else ('amber' if a.status == 'draft' else '') }}"></span>{{ a.status }}{% if a.closed_at %} (closed {{ a.closed_at|cm_when }}){% endif %}{% if a.reviewed_at %}, reviewed {{ a.reviewed_at|cm_when }}{% endif %}</td></tr>
+<tr><td>Size</td><td>{{ a.plan.chosen or 0 }} question(s); the size table asked for {{ a.question_count }}{% if a.plan.shortfall %} <span class="rag amber"></span><b>{{ a.plan.shortfall }} short</b>: the lesson holds too few practice questions{% endif %}.
+{% if a.plan.sizing %}<br><small class="muted">The class answered {{ a.plan.sizing.accuracy if a.plan.sizing.accuracy is not none else 'nothing measurable' }}{% if a.plan.sizing.accuracy is not none %}% correct{% endif %}, which falls in the band from {{ a.plan.sizing.band_min_pct }}%{% if a.plan.sizing.fallback %} (no answers to go on: the mastery threshold was used){% endif %}.</small>{% endif %}</td></tr>
+<tr><td>Button</td><td>{% if a.button_posted_at %}posted {{ a.button_posted_at|cm_when }}{% elif a.status == 'open' %}<span class="rag amber"></span>not posted yet{% else %}not posted{% endif %}</td></tr>
+<tr><td>Who tapped</td><td>{{ d.requests|length }} opened it; {{ d.subs|length }} started; {{ d.subs.values()|selectattr('status', 'ne', 'in_progress')|list|length }} finished.</td></tr>
+</table>
+
+<div class="row">
+{% if can_run and a.status == 'open' %}
+<form method="post" action="/admin/cm/assignments/{{ a.id }}/review" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small">Run the review now</button></form>
+<form method="post" action="/admin/cm/assignments/{{ a.id }}/repost" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Post the button again</button></form>{% endif %}
+{% if can_run and a.status != 'reviewed' and a.status != 'cancelled' %}
+<form method="post" action="/admin/cm/assignments/{{ a.id }}/cancel" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Cancel the assignment</button></form>{% endif %}
+{% if can_manage and a.status in ('draft', 'open') and not d.touched %}
+<form method="post" action="/admin/cm/assignments/{{ a.id }}/regenerate" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Choose the questions again</button></form>{% endif %}
+</div>
+
+<section class="card"><h2>What was targeted</h2>
+<table><tr><th>Idea</th><th>First-attempt result in class</th><th>Why it needs practice</th><th>Questions</th></tr>
+{% for c in a.plan.concepts or [] %}<tr><td>{{ c.concept }}</td><td>{% if c.rate is not none %}{{ c.rate }}% ({{ c.answers }} answers){% else %}not measured{% endif %}</td><td>{{ c.why|join(', ') or 'it was taught today' }}</td><td>{{ c.questions }} of {{ c.available }} available</td></tr>
+{% else %}<tr><td colspan="4" class="muted">Nothing recorded.</td></tr>{% endfor %}</table>
+{% if a.plan.summary %}<p><b>Summarised for the take-away (not reached in class twice):</b> {% for x in a.plan.summary %}{{ x.title }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}</section>
+
+<section class="card"><h2>Questions</h2>
+<div class="scroll"><table><tr><th>#</th><th>Idea</th><th>Type</th><th>Question</th><th>Correct answer</th><th>Marking rule</th><th>Source</th></tr>
+{% for q in d.questions %}<tr><td>{{ q.position + 1 }}</td><td>{{ q.concept }}</td><td>{{ d.type_labels.get(q.type, q.type) }}</td><td>{{ q.text }}{% if q.options %}<br><small class="muted">{{ q.options|join(' / ') }}</small>{% endif %}</td><td>{{ q.correct_answer }}{% if q.marking_rule in ('accepted', 'exact') and q.accepted %}<br><small class="muted">also: {{ q.accepted|join('; ') }}</small>{% endif %}</td><td>{{ q.marking_rule }}<br><small class="muted">{{ d.rule_labels.get(q.marking_rule, '') }}</small></td><td>{{ q.source }}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">No questions.</td></tr>{% endfor %}</table></div>
+{% if can_manage and a.status in ('draft', 'open') %}
+{% if d.touched %}<p class="muted">Someone has opened this assignment, so its questions can no longer change.</p>{% else %}
+<h3>Write the questions by hand</h3>
+<form method="post" action="/admin/cm/assignments/{{ a.id }}/edit"><input type="hidden" name="csrf" value="{{ csrf }}">
+<p class="muted">A JSON list. Each question has a concept, a type, the text and a correct answer. With options the learner taps one. Without options the learner types, and a marking rule says how it is marked: <b>exact</b> (same words, capitals and punctuation), <b>accepted</b> (same words, any listed alternative in <i>accepted</i>), or <b>keywords</b> (<i>{"all": [["word", "or its alternative"]], "none": ["forbidden"]}</i>). Optional: explanation, wrong_notes (a wrong answer and why it is wrong), examples.</p>
+<textarea name="questions" rows="16" aria-label="Questions (JSON)">{{ d.json }}</textarea>
+<button class="btn small">Save these questions</button></form>{% endif %}{% endif %}</section>
+
+{% if a.review %}
+<section class="card"><h2>Review</h2>
+<p>{{ a.review.tapped }} opened it, {{ a.review.finished }} finished, {{ a.review.partial }} did part. Overall {{ a.review.correct|cm_pct(a.review.answers) }}.{% if a.review.small_sample %} <small class="muted">Fewer learners than the mastery rule needs handed in answers, so these are a rough guide.</small>{% endif %}</p>
+<table><tr><th>Idea</th><th>Result</th></tr>{% for c in a.review.concepts %}<tr><td>{{ c.concept }}</td><td>{{ c.correct|cm_pct(c.answers) }}</td></tr>{% endfor %}</table>
+<p><b>Passed to the topic selector:</b> {{ a.weak_concepts|join(', ') or 'nothing: no idea fell below the threshold with enough answers' }}.</p></section>{% endif %}
+
+<section class="card"><h2>Who opened it</h2>
+<p class="muted">Visible to admins only. The group never sees a name next to a mistake.</p>
+<div class="scroll"><table><tr><th>Learner</th><th>Tapped</th><th>Reached them</th><th>Progress</th><th>Correct</th><th>Result sent</th></tr>
+{% for r in d.requests %}{% set sub = d.subs.get(r.learner_id) %}<tr><td>{{ r.username_snapshot or r.learner_id }}</td><td>{{ r.requested_at|cm_when }}</td>
+<td>{% if r.delivered_at %}<span class="rag green"></span>yes{% else %}<span class="rag red"></span>no{% if r.last_error %} <small class="muted">({{ r.last_error }})</small>{% endif %}{% endif %}</td>
+<td>{% if sub %}{{ sub.status }}, {{ sub.answered_count }} answered{% if sub.skipped_count %}, {{ sub.skipped_count }} skipped{% endif %}{% else %}not started{% endif %}</td>
+<td>{% if sub %}{{ sub.correct_count }} / {{ sub.answered_count }}{% endif %}</td><td>{{ sub.result_status if sub and sub.result_status else '' }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Nobody has tapped yet.</td></tr>{% endfor %}</table></div></section>
+{% endblock %}

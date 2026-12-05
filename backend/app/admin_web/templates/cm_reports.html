@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+<h1>Reports and leaderboards</h1>
+<p class="muted">The day after each week (Monday to Sunday) and each month ends, at the report time below, the bot works out every learner's report from the real answers, posts the group's review and leaderboard, and sends each learner a private report. The group analytics hold counts only, never a learner. You are signed in as {{ role or 'no channel role' }}.</p>
+
+{% for g in groups %}{% set chat = g.chat %}
+<section class="card"><h2>{{ chat.title or chat.chat_id }}</h2>
+<p>{% if not g.tz_ok %}<span class="rag red"></span>The group has no timezone, so no report can be timed.{% elif not g.time %}<span class="rag amber"></span>No report time is set, so no report is made.{% elif g.paused %}<span class="rag amber"></span>Reports are <b>paused</b>.{% else %}<span class="rag green"></span>On: reports are made at {{ g.time }} the day after a period ends.{% endif %}
+{% if g.clash %}<br><span class="rag amber"></span>{{ g.clash }}{% endif %}</p>
+{% if g.upcoming %}<p class="muted">Next: {% for kind, key, label, due in g.upcoming %}{{ kind }} {{ key }} ({{ label }}) at {{ due|cm_when }}{% if not loop.last %}; {% endif %}{% endfor %}. A period is queued once it has ended.</p>{% endif %}
+{% if can_run %}<form method="post" action="/admin/cm/reports/programme" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ chat.chat_id }}"><input type="hidden" name="paused" value="{{ 'false' if g.paused else 'true' }}"><button class="btn small ghost">{{ 'Resume' if g.paused else 'Pause' }} reports</button></form>{% endif %}
+
+<h3>Reports made</h3>
+<div class="scroll"><table><tr><th>Period</th><th>Kind</th><th>Status</th><th>Due (UTC)</th><th>Learners</th><th>Reports</th><th>Built</th><th>Posted</th><th></th></tr>
+{% for r in g.runs %}<tr><td>{{ r.period_key }}<br><small class="muted">{{ r.period_start }} to {{ r.period_end }}</small></td><td>{{ PL[r.kind] }}</td>
+<td><span class="rag {{ 'green' if r.status in ('built', 'posted') else ('amber' if r.status in ('planned', 'late') else 'red') }}"></span>{{ r.status }}</td>
+<td>{{ r.due_at|cm_when }}</td><td>{{ r.participants }}</td><td>{{ r.reports }}</td><td>{{ r.built_at|cm_when }}</td><td>{{ r.posted_at|cm_when }}</td><td><a href="/admin/cm/reports/run/{{ r.id }}">Open</a></td></tr>
+{% else %}<tr><td colspan="9" class="muted">No report yet. The first is made the day after the first complete week.</td></tr>{% endfor %}</table></div>
+
+{% if can_run %}<h3>Build a period now</h3>
+<form method="post" action="/admin/cm/reports/build" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ chat.chat_id }}">
+<select name="kind" aria-label="Kind"><option value="week">Week</option><option value="month">Month</option></select><input name="key" placeholder="2026-W46 or 2026-11" aria-label="Period"><button class="btn small">Build now</button></form>
+<p class="muted">Works for any complete week or month, whatever the time or the lateness. It posts the review and sends the private reports that have not been sent.</p>{% endif %}
+
+<h3>Download (CSV)</h3>
+<p><a href="/admin/cm/reports/export/analytics?chat_id={{ chat.chat_id }}">Group analytics</a> (no learner in it){% if can_personal %} | <a href="/admin/cm/reports/export/reports?chat_id={{ chat.chat_id }}">Learner reports</a> | <a href="/admin/cm/reports/export/leaderboards?chat_id={{ chat.chat_id }}">Leaderboards</a> (learner IDs and usernames; every download is logged){% endif %}</p>
+
+{% if can_manage %}<h3>Settings for this group</h3>
+<div class="scroll"><table><tr><th>Setting</th><th>Value</th></tr>
+{% for f in g.settings %}<tr><td>{{ f.label }}</td><td><form method="post" action="/admin/cm/reports/setting" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ chat.chat_id }}"><input type="hidden" name="key" value="{{ f.key }}"><input name="value" value="{{ f.value if f.value is not none else '' }}" aria-label="{{ f.label }}"><button class="btn small ghost">Save</button></form></td></tr>{% endfor %}</table></div>{% endif %}
+</section>
+{% else %}<p class="muted">No group is registered yet.</p>{% endfor %}
+{% endblock %}

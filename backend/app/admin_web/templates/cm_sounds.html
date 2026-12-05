@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Sounds{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+<h1>Sound of the Day lessons</h1>
+<p class="muted">Each day the channel gets the Sound of the Day post, in six parts with audio. A little later the group gets the interactive lesson on the same sound: the bot teaches it idea by idea, plays the audio, asks questions in polls and ends with an assessment. It never runs longer than three hours. A lesson that is cut off is finished, from the exact section where it stopped, at the start of the next lesson. Add, edit, approve and schedule sounds on the <a href="/admin/cm/channel/?kind=sound">Channel posts page</a>. You are signed in as {{ role or 'no channel role' }}.</p>
+
+{% for g in groups %}{% set chat = g.chat %}
+<section class="card"><h2>{{ chat.title or chat.chat_id }}</h2>
+<p>{% if not g.enabled %}<span class="rag"></span>The lesson is <b>switched off</b> for this group.{% elif g.paused %}<span class="rag amber"></span>The lesson is <b>paused</b>.{% else %}<span class="rag green"></span>On.{% endif %}
+<small class="muted">{% if g.post_time %}The channel post goes out at {{ g.post_time }} and the lesson opens {{ g.delay }} minutes later (local time).{% else %}The Sound of the Day has no posting time, so nothing runs.{% endif %}</small></p>
+{% if can_run %}<form method="post" action="/admin/cm/sounds/programme" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ chat.chat_id }}"><input type="hidden" name="paused" value="{{ 'false' if g.paused else 'true' }}"><button class="btn small ghost">{{ 'Resume' if g.paused else 'Pause' }} the lesson</button></form>
+<form method="post" action="/admin/cm/sounds/start" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ chat.chat_id }}">
+<select name="sound_id" aria-label="Sound to teach"><option value="">Today's channel sound</option>{% for c in choices %}<option value="{{ c.id }}">{{ c.label }} ({{ c.status }})</option>{% endfor %}</select><button class="btn small">Start lesson now</button></form>
+<p class="muted">Starts within a minute, even if the lesson is paused or its time has passed. It does not start while another session is running in the group.</p>{% endif %}
+
+{% if g.waiting %}<h3>Unfinished lessons</h3>
+<table><tr><th>Lesson</th><th>Stopped at</th><th>Left</th><th>State</th><th></th></tr>{% for w in g.waiting %}<tr><td>{{ w.topic }}</td>
+<td>section {{ w.stopped_at }}{% if w.concept %} ({{ w.concept }}){% endif %}; {{ w.completed }} section(s) finished</td><td>{{ w.left }} section(s)</td>
+<td>{% if w.status == 'pending' %}<span class="rag amber"></span>will be finished at the start of the next lesson{% elif w.status == 'dropped' %}<span class="rag red"></span>carried over {{ w.continuations - 1 }} time(s); waits for you{% else %}<span class="rag"></span>cancelled part-way{% endif %}</td>
+<td>{% if can_run %}<form method="post" action="/admin/cm/sounds/continue" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="progress_id" value="{{ w.id }}"><button class="btn small">Continue lesson</button></form>
+<form method="post" action="/admin/cm/sounds/continue" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="progress_id" value="{{ w.id }}"><input type="hidden" name="with_sound" value="1"><button class="btn small ghost">Continue, then today's sound</button></form>
+<form method="post" action="/admin/cm/sounds/drop" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="progress_id" value="{{ w.id }}"><button class="btn small ghost">Drop</button></form>{% endif %}</td></tr>{% endfor %}</table>
+<p class="muted">What was finished is never repeated: the lesson picks up at the idea where it stopped.</p>{% endif %}
+
+<h3>Recent lessons</h3>
+<div class="scroll"><table><tr><th>Day</th><th>Sound</th><th>Outcome</th><th>Where it stopped</th><th>Questions</th><th>Answers</th><th>Correct</th><th></th></tr>
+{% for l in g.lessons %}<tr><td>{{ l.day }}</td><td>{{ l.sound or l.title or '-' }}</td>
+<td><span class="rag {{ 'green' if l.outcome == 'done' else ('amber' if l.outcome in ('unfinished', 'running', 'cancelled') else ('red' if l.outcome in ('missed', 'skipped') else '')) }}"></span>{{ l.outcome or 'queued' }}{% if l.note %} <small class="muted">({{ l.note }})</small>{% endif %}</td>
+<td>{% if l.stopped_at %}section {{ l.stopped_at }}{% if l.stopped_concept %} ({{ l.stopped_concept }}){% endif %}{% elif l.outcome == 'done' %}finished{% else %}-{% endif %}</td>
+<td>{{ l.questions }}</td><td>{{ l.answers }}</td><td>{% if l.accuracy is not none %}{{ l.accuracy }}%{% else %}-{% endif %}</td>
+<td>{% if l.session_id %}<a href="/admin/cm/sessions/{{ l.session_id }}">Open</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="8" class="muted">No lesson yet. The first one runs after the first Sound of the Day is posted.</td></tr>{% endfor %}</table></div>
+</section>
+{% else %}<p class="muted">No group is registered yet.</p>{% endfor %}
+{% endblock %}

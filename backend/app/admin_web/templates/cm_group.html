@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ g.chat.title or 'Group' }}{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+{% set c = g.chat %}{% set s = g.gs %}
+<h1>{{ c.title or 'Untitled group' }}</h1>
+<p class="muted">{{ '@' ~ c.username ~ ', ' if c.username }}ID {{ c.chat_id }}. You are signed in as {{ role or 'no channel role' }}. <a href="/admin/cm/groups/">All groups</a></p>
+
+<section class="card"><h2>Status</h2>
+<table>
+<tr><td>Connection</td><td>{{ c.status }}{% if c.status == 'removed' %} (the bot is not in the group){% elif c.status == 'disconnected' %} (disconnected by an admin){% endif %}</td></tr>
+<tr><td>Group management</td><td>{{ 'on' if s.active else 'off' }}</td></tr>
+<tr><td>Automation</td><td>{% if g.gate %}<b>Stopped:</b> {{ g.gate }}.{% else %}Running.{% endif %}</td></tr>
+<tr><td>The bot in the group</td><td>{{ s.bot_status }}{% if s.state == 'ok' %}, has every right it needs{% elif s.missing %}, missing: {{ s.missing|join(', ') }}{% endif %}</td></tr>
+<tr><td>Rights the bot needs</td><td>{{ g.required|join(', ') }}</td></tr>
+<tr><td>Last check</td><td>{{ s.checked_at|cm_when }}</td></tr>
+<tr><td>Classroom lock</td><td>{{ 'LOCKED right now' if g.locked else 'not locked' }}</td></tr>
+</table>
+{% for a in g.alerts %}<p><b>{{ a.severity }}</b> {{ a.type }} {% if a.occurrences > 1 %}(x{{ a.occurrences }}){% endif %}: {{ a.message }}</p>{% endfor %}
+{% if can_group %}<div class="row">
+<form method="post" action="/admin/cm/groups/{{ c.chat_id }}/check-now" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small">Check now</button></form>
+{% if c.status != 'disconnected' %}
+<form method="post" action="/admin/cm/groups/{{ c.chat_id }}/active" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="on" value="{{ '0' if s.active else '1' }}"><button class="btn small ghost">{{ 'Deactivate group management' if s.active else 'Activate group management' }}</button></form>
+<form method="post" action="/admin/cm/groups/{{ c.chat_id }}/disconnect" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Disconnect (stops all automation)</button></form>
+{% else %}
+<form method="post" action="/admin/cm/groups/{{ c.chat_id }}/reconnect" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small">Reconnect</button></form>
+{% endif %}</div>{% endif %}
+</section>
+
+<section class="card"><h2>Welcome message</h2>
+<p>Automatic welcome: <b>{{ 'on' if s.welcome_enabled else 'off' }}</b>. {{ 'It has been sent.' if c.welcome_sent else 'It has not been sent yet.' }}</p>
+{% if g.welcome_is_default %}<p class="muted"><b>This is the draft wording.</b> The approved text was not in the build document. Replace it below; every version must say that group messages are analysed to improve the lessons.</p>{% endif %}
+<div class="pre">{{ g.welcome|tg_preview }}</div>
+{% if can_content %}<form method="post" action="/admin/cm/groups/{{ c.chat_id }}/welcome-text"><input type="hidden" name="csrf" value="{{ csrf }}">
+<textarea name="text" rows="8" maxlength="{{ welcome_max }}" aria-label="Welcome message">{{ '' if g.welcome_is_default else g.welcome }}</textarea>
+<p class="muted">You may use &lt;b&gt;bold&lt;/b&gt;, &lt;i&gt;italic&lt;/i&gt;, &lt;u&gt;, &lt;s&gt; and &lt;code&gt;. Leave it empty to use the default.</p><button class="btn small">Save welcome message</button></form>{% endif %}
+{% if can_group %}<div class="row">
+<form method="post" action="/admin/cm/groups/{{ c.chat_id }}/welcome-enabled" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="on" value="{{ '0' if s.welcome_enabled else '1' }}"><button class="btn small ghost">{{ 'Switch automatic welcome off' if s.welcome_enabled else 'Switch automatic welcome on' }}</button></form>
+{% if c.status == 'active' %}<form method="post" action="/admin/cm/groups/{{ c.chat_id }}/welcome-send" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Send the welcome now</button></form>{% endif %}</div>{% endif %}
+</section>
+
+<section class="card"><h2>Schedule, threshold and assignment size</h2>
+<p class="muted">Times are in this group's timezone. A value that says "default" or "global" is inherited; saving here gives this group its own.</p>
+{% for p in g.schedule_problems %}<p><b>Check the order:</b> {{ p }}</p>{% endfor %}
+<form method="post" action="/admin/cm/groups/{{ c.chat_id }}/timezone" class="row"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Timezone <input name="timezone_name" value="{{ c.timezone or '' }}" placeholder="Africa/Lagos"></label>{% if can_schedule %}<button class="btn small">Save</button>{% endif %}</form>
+<div class="scroll"><table><tr><th>Setting</th><th>Value</th><th>From</th><th>Change</th></tr>
+{% for r in g.settings %}<tr><td>{{ r.label }}</td><td><small>{{ r.value if r.value is not none else 'not set' }}</small></td><td>{{ r.source }}</td><td>
+{% if can_schedule or can_override %}<form method="post" action="/admin/cm/groups/{{ c.chat_id }}/setting" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="key" value="{{ r.key }}">
+<input name="value" value="{{ r.value if r.value is not none and r.key != 'assignment_table' else '' }}" aria-label="New value for {{ r.label }}">
+{% if can_override %}<label><input type="checkbox" name="override" value="1"> override</label>{% endif %}
+<button class="btn small">Save</button><button class="btn small ghost" name="clear" value="1">Use default</button></form>{% else %}<span class="muted">read only</span>{% endif %}</td></tr>{% endfor %}
+</table></div></section>
+
+{% if can_group %}<section class="card"><h2>Classroom lock</h2>
+<p>When on, the bot needs the "restrict members" right so it can lock the group during class (Phase 4). Now: <b>{{ 'on' if s.restriction_enabled else 'off' }}</b>.</p>
+<form method="post" action="/admin/cm/groups/{{ c.chat_id }}/restriction"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="on" value="{{ '0' if s.restriction_enabled else '1' }}"><button class="btn small ghost">{{ 'Switch the lock off' if s.restriction_enabled else 'Switch the lock on' }}</button></form></section>{% endif %}
+{% endblock %}

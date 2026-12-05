@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ d.p.topic }}{% endblock %}
+{% block content %}
+{% include "_cm_nav.html" %}
+{% set p = d.p %}
+<h1>{{ p.topic }}</h1>
+<p class="muted">A lesson in {{ p.chat_id }}, {{ p.origin }}{% if p.model_id %} ({{ p.model_id }}){% endif %}{% if p.carryover_flag %}, the unfinished part of an earlier class{% endif %}. <a href="/admin/cm/classroom/">Classroom</a></p>
+
+<section class="card"><h2>Status</h2>
+<table>
+<tr><td>Status</td><td><span class="rag {{ 'green' if p.status in ('approved', 'scheduled', 'used') else ('amber' if p.status in ('draft', 'flagged') else '') }}"></span><b>{{ p.status }}</b>{% if p.flag_reason %}: {{ p.flag_reason }}{% endif %}</td></tr>
+<tr><td>Day</td><td>{{ p.day or 'in the queue' }}</td></tr>
+<tr><td>Study time</td><td>about {{ d.minutes }} minutes{% if not p.estimated_minutes %} (worked out from the plan){% endif %}</td></tr>
+<tr><td>Introduction</td><td>{{ p.intro }}</td></tr>
+<tr><td>Objectives</td><td>{% for o in p.objectives %}{{ o }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>
+{% if p.understand %}<tr><td>Learners should understand</td><td>{% for o in p.understand %}{{ o }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>{% endif %}
+<tr><td>Sections</td><td>{{ p.sections|length }}; final assessment: {{ p.assessment|length }} question(s){% if not p.assessment and not p.carryover_flag %} (none written: one is made from each idea's last question){% endif %}</td></tr>
+{% if d.approval %}<tr><td>Approved by</td><td>{{ d.approval.by }} on {{ d.approval.at[:16] }}, checked against: {{ d.approval.checked_against }}</td></tr>{% endif %}
+</table>
+{% if d.uncertain %}<p><b>The AI helper was not sure about:</b> {{ d.uncertain|join(', ') }}</p>{% endif %}
+{% for w in d.warnings %}<p class="muted">{{ w }}</p>{% endfor %}
+{% if can_content %}<div class="row">
+{% if p.status in ('draft', 'flagged') %}<form method="post" action="/admin/cm/classroom/lesson/{{ p.id }}/approve" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Checked against <input type="text" name="checked_against" size="30" maxlength="200" required></label> <button class="btn small">Approve</button></form>{% endif %}
+{% if p.status in ('draft', 'approved') %}<form method="post" action="/admin/cm/classroom/lesson/{{ p.id }}/flag" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Reason <input type="text" name="reason" size="30" maxlength="300" required></label> <button class="btn small ghost">Flag</button></form>{% endif %}
+{% if p.status == 'skipped' %}<form method="post" action="/admin/cm/classroom/lesson/{{ p.id }}/reopen" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Reopen</button></form>
+{% elif p.status in ('draft', 'flagged', 'approved') %}<form method="post" action="/admin/cm/classroom/lesson/{{ p.id }}/skip" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small ghost">Skip</button></form>{% endif %}
+{% if p.status == 'approved' and not p.carryover_flag %}<form method="post" action="/admin/cm/classroom/lesson/{{ p.id }}/schedule" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Teach on <input type="text" name="day" size="10" placeholder="2026-11-20" value="{{ p.day or '' }}"></label> <button class="btn small ghost">Save day</button></form>{% endif %}
+</div>{% endif %}
+{% if can_replace and p.status == 'approved' and not p.carryover_flag %}<form method="post" action="/admin/cm/classroom/replace-today" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="chat_id" value="{{ p.chat_id }}"><input type="hidden" name="plan_id" value="{{ p.id }}"><button class="btn small">Use for today's class</button></form>{% endif %}
+</section>
+
+{% if can_content and p.status in ('draft', 'flagged', 'approved') and not p.carryover_flag %}
+<section class="card"><h2>Edit</h2>
+<p class="muted">Saving checks the lesson again and makes it a draft: an approval belongs to what was approved.</p>
+<form method="post" action="/admin/cm/classroom/lesson/{{ p.id }}/update"><input type="hidden" name="csrf" value="{{ csrf }}">
+<textarea name="lesson" rows="22" aria-label="Lesson (JSON)">{{ d.json }}</textarea><button class="btn small">Save changes</button></form></section>
+{% else %}
+<section class="card"><h2>Content</h2><details><summary>Show the lesson as stored</summary><pre>{{ d.json }}</pre></details></section>
+{% endif %}
+{% endblock %}

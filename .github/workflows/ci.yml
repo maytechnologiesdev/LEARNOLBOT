@@ -1,0 +1,43 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: learnol, POSTGRES_PASSWORD: learnol, POSTGRES_DB: learnol }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U learnol" --health-interval 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+    env:
+      DATABASE_URL_SYNC: postgresql+psycopg://learnol:learnol@localhost:5432/learnol
+      DATABASE_URL: postgresql+asyncpg://learnol:learnol@localhost:5432/learnol
+      TEST_DATABASE_URL_SYNC: postgresql+psycopg://learnol:learnol@localhost:5432/learnol
+      REDIS_URL: redis://localhost:6379/0
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check . ../bots
+      - name: Migration check (up, down, up)
+        run: alembic upgrade head && alembic downgrade base && alembic upgrade head
+      - run: pytest -q
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Dependency vulnerability scan
+        run: pip install pip-audit && pip-audit -r backend/requirements.txt
+      - name: Shell scripts parse
+        run: for f in scripts/*.sh; do bash -n "$f"; done

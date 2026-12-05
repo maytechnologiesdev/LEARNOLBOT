@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Audit{% endblock %}
+{% block content %}
+<h1>Audit log</h1>
+<div class="scroll"><table>
+<tr><th>When (Lagos)</th><th>Who</th><th>Action</th><th>Target</th><th>Detail</th></tr>
+{% for r in rows %}<tr><td>{{ r.occurred_at | lagos }}</td><td>{{ r.actor }}</td><td>{{ r.action }}</td><td>{{ r.target }}</td><td><small>{{ r.after if r.after else '' }}</small></td></tr>{% endfor %}
+</table></div>
+{% endblock %}
