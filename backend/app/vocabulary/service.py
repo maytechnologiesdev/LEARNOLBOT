@@ -150,7 +150,7 @@ class VocabularyService:
     def get(self, word_id: uuid.UUID, *, lock: bool = False) -> Word:
         stmt = select(Word).where(Word.id == word_id)
         if lock:
-            stmt = stmt.with_for_update()
+            stmt = stmt.with_for_update(of=Word)   # category is eager-joined (LEFT OUTER JOIN): Postgres refuses FOR UPDATE on its nullable side
         word = self.session.scalar(stmt)
         if word is None:
             raise ValidationFailure("That word no longer exists.")
